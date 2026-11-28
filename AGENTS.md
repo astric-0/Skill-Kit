@@ -55,6 +55,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: None
 - **Installed at**: `~/.gemini/config/skills/skill-author/` (global)
 
+### add-issue
+- **Path**: `skills/add-issue/`
+- **Description**: Collaboratively discusses, scopes, and recommends new GitHub issues (or sequenced issue roadmaps) before drafting them, and never creates issues on GitHub without explicit user confirmation.
+- **Dependencies**: None
+- **Required Tools**: `gh`
+- **Installed at**: `~/.gemini/config/skills/add-issue/` (global)
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)
@@ -73,7 +80,7 @@ All external tools required across all skills. Use this as a sanity check on a n
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
 | `git` | skill-kit-manager, init-project | `winget install Git.Git` | Version control — used for local commits and project init |
-| `gh` | fetch-issue, init-issue, init-project | `winget install GitHub.cli` | GitHub CLI — fetches issues and creates repos |
+| `gh` | fetch-issue, init-issue, init-project, add-issue | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues and creates repos |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 
 ## Setup

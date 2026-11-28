@@ -43,6 +43,14 @@
       "addedDate": "2026-11-28",
       "global": true,
       "requiredTools": []
+    },
+    {
+      "name": "add-issue",
+      "path": "skills/add-issue",
+      "description": "Collaboratively discusses, scopes, and recommends GitHub issues before drafting them, never creating issues without explicit confirmation",
+      "addedDate": "2026-11-28",
+      "global": true,
+      "requiredTools": ["gh"]
     }
   ],
   "shared": {
