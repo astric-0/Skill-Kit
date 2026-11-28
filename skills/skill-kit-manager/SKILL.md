@@ -81,27 +81,35 @@ When you detect a new skill/tool/script, say:
    └── examples/      (if any)
    ```
 
-3. **Update `C:\Code\Skill-Kit\AGENTS.md`** — Add an entry under `## Skills Registry`:
+3. **Identify external tools and dependencies.** Inspect the skill's scripts and instructions. List every external CLI tool, command, or application the skill relies on. Examples:
+   - CLI tools: `git`, `gh`, `node`, `npm`, `python`, `yt-dlp`, `ffmpeg`
+   - PowerShell modules: `PSReadLine`, `Az`, etc.
+   - System features: specific Windows features, services, etc.
+
+4. **Update `C:\Code\Skill-Kit\AGENTS.md`** — Add an entry under `## Skills Registry`:
    ```markdown
    ### <skill-name>
    - **Path**: `skills/<skill-name>/`
    - **Description**: <what it does>
    - **Dependencies**: <any shared scripts or tools it uses, or "None">
+   - **Required Tools**: <list of external CLIs/apps, e.g. `git`, `gh` — or "None">
    ```
+   Also update the `## External Tool Dependencies` section with any new tools.
 
-4. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add the skill to the `skills` array:
+5. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add the skill to the `skills` array:
    ```json
    {
      "name": "<skill-name>",
      "path": "skills/<skill-name>",
      "description": "<what it does>",
-     "addedDate": "<ISO date>"
+     "addedDate": "<ISO date>",
+     "requiredTools": ["tool1", "tool2"]
    }
    ```
 
-5. **Verify** the files were copied correctly by listing the target directory.
+6. **Verify** the files were copied correctly by listing the target directory.
 
-6. **Git commit** the changes in the Skill-Kit repo:
+7. **Git commit** the changes in the Skill-Kit repo:
    ```powershell
    Set-Location "C:\Code\Skill-Kit"
    git add -A
@@ -111,6 +119,37 @@ When you detect a new skill/tool/script, say:
    - For updates to existing skills use: `git commit -m "Update skill: <skill-name> — <what changed>"`
    - Always commit after any change to the Skill-Kit repo (adds, updates, removals)
    - Do NOT push automatically — only commit locally. The user will push when ready.
+
+## Tool Dependency Tracking
+
+**This is critical for portability.** Every skill, script, and tool in Skill-Kit may depend on external CLIs or applications being installed. You MUST track these so that setting up on a new machine is painless.
+
+### What to Track
+
+For each skill, identify and record:
+- **CLI tools**: Any command-line program the skill invokes (e.g., `git`, `gh`, `node`, `python`, `ffmpeg`, `yt-dlp`)
+- **Package managers**: Tools needed to install dependencies (e.g., `npm`, `pip`, `winget`, `scoop`)
+- **PowerShell modules**: Any imported PS modules beyond built-ins
+- **Runtime versions**: Minimum versions if relevant (e.g., `node >= 18`, `python >= 3.10`)
+
+### Where to Record
+
+1. **Per-skill** in `AGENTS.md` under each skill's registry entry (`Required Tools` field)
+2. **Per-skill** in `manifest.json` under each skill's `requiredTools` array
+3. **Aggregated** in `AGENTS.md` under `## External Tool Dependencies` — a master list of all tools needed across all skills, with install commands
+
+### Format in AGENTS.md — External Tool Dependencies Section
+
+```markdown
+## External Tool Dependencies
+
+All external tools required across all skills. Use this for sanity checks on a new machine.
+
+| Tool | Required By | Install Command | Notes |
+|---|---|---|---|
+| `git` | skill-kit-manager | `winget install Git.Git` | Version control |
+| `gh` | skill-kit-manager | `winget install GitHub.cli` | GitHub CLI |
+```
 
 ## Issue Naming Convention
 

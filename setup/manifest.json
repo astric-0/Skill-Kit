@@ -8,7 +8,8 @@
       "path": "skills/skill-kit-manager",
       "description": "Watches for new skills/tools/scripts and prompts to archive them into the Skill-Kit project. Handles copying, indexing, and git commits.",
       "addedDate": "2026-11-28",
-      "global": true
+      "global": true,
+      "requiredTools": ["git"]
     }
   ],
   "shared": {

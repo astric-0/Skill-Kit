@@ -24,6 +24,7 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Path**: `skills/skill-kit-manager/`
 - **Description**: Watches for new skills, tools, and scripts created in conversations and prompts the user to archive them into the Skill-Kit project. Handles copying files, updating this index, updating manifest.json, and git committing locally.
 - **Dependencies**: None
+- **Required Tools**: `git`
 - **Installed at**: `~/.gemini/config/skills/skill-kit-manager/` (global)
 
 ## Shared Resources
@@ -37,9 +38,22 @@ _None yet._
 ### Functions (`shared/functions/`)
 _None yet._
 
+## External Tool Dependencies
+
+All external tools required across all skills. Use this as a sanity check on a new machine.
+
+| Tool | Required By | Install Command | Notes |
+|---|---|---|---|
+| `git` | skill-kit-manager | `winget install Git.Git` | Version control — used for local commits to Skill-Kit |
+
 ## Setup
 
 To deploy skills on a new machine:
+
+### 1. Check tool dependencies
+Review the table above and ensure all required tools are installed.
+
+### 2. Install skills
 ```powershell
-.\setup\install.ps1
+.\setup\install.ps1 -All
 ```
