@@ -1,0 +1,49 @@
+# Skill-Kit — AI Agent Index
+
+This file is the master index for all skills, tools, and scripts in this repository.
+Any AI assistant can read this file to understand what's available and how to use it.
+
+## Overview
+
+This repository (`C:\Code\Skill-Kit`) is a portable collection of custom AI skills,
+PowerShell scripts, and automation tools. Each skill follows the standard Antigravity
+skill structure (`SKILL.md` with YAML frontmatter).
+
+## Workspace Layout
+
+| Path | Purpose |
+|---|---|
+| `C:\Notes\` | Core folder for development notes, project tracking, and learning |
+| `C:\Notes\Projects\<name>\` | Per-project tracking (meta.md, Issues/, etc.) |
+| `C:\Code\` | Source code for all projects |
+| `C:\Code\Skill-Kit\` | This repo — portable skills and tools |
+
+## Skills Registry
+
+<!-- Add entries here as skills are created -->
+<!-- Format:
+### skill-name
+- **Path**: `skills/<skill-name>/`
+- **Description**: What it does
+- **Dependencies**: Any shared scripts or tools it uses
+-->
+
+_No skills registered yet._
+
+## Shared Resources
+
+### Scripts (`shared/scripts/`)
+_None yet._
+
+### Tools (`shared/tools/`)
+_None yet._
+
+### Functions (`shared/functions/`)
+_None yet._
+
+## Setup
+
+To deploy skills on a new machine:
+```powershell
+.\setup\install.ps1
+```

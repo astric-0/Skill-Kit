@@ -1,0 +1,11 @@
+{
+  "name": "Skill-Kit",
+  "version": "1.0.0",
+  "description": "Portable collection of AI skills, tools, and automation scripts",
+  "skills": [],
+  "shared": {
+    "scripts": [],
+    "tools": [],
+    "functions": []
+  }
+}
