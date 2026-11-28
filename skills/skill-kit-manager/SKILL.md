@@ -120,16 +120,16 @@ When you detect a new skill/tool/script, say:
 
 7. **Verify** the files were copied correctly by listing the target directory.
 
-8. **Git commit** the changes in the Skill-Kit repo:
+8. **Git commit & push** the changes in the Skill-Kit repo:
    ```powershell
    Set-Location "C:\Code\Skill-Kit"
    git add -A
    git commit -m "Add skill: <skill-name>"
+   git push
    ```
    - For shared scripts/tools use: `git commit -m "Add shared script: <name>"`
    - For updates to existing skills use: `git commit -m "Update skill: <skill-name> — <what changed>"`
-   - Always commit after any change to the Skill-Kit repo (adds, updates, removals)
-   - Do NOT push automatically — only commit locally. The user will push when ready.
+   - Always commit and push after any change to the Skill-Kit repo (adds, updates, removals), provided a remote is configured.
 
 ## Tool Dependency Tracking
 
