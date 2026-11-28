@@ -10,6 +10,23 @@
       "addedDate": "2026-11-28",
       "global": true,
       "requiredTools": ["git"]
+    },
+    {
+      "name": "fetch-issue",
+      "path": "skills/fetch-issue",
+      "description": "Fetches GitHub issue details and attachments, writes local issue.md",
+      "addedDate": "2026-11-28",
+      "global": true,
+      "requiredTools": ["gh", "curl"]
+    },
+    {
+      "name": "init-issue",
+      "path": "skills/init-issue",
+      "description": "Initializes a working session for a project issue with naming scheme and context summary",
+      "addedDate": "2026-11-28",
+      "global": true,
+      "requiredTools": ["gh", "curl"],
+      "dependencies": ["fetch-issue"]
     }
   ],
   "shared": {

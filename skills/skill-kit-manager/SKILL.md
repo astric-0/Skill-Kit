@@ -20,7 +20,7 @@ The user organizes work across two root directories:
 | Path | Purpose |
 |---|---|
 | `C:\Notes\` | Development notes, project tracking, learning |
-| `C:\Notes\Projects\<project-name>\meta.md` | Project metadata (name, description, local code path, GitHub URL, tech stack, status, created date) |
+| `C:\Notes\Projects\<project-name>\meta.md` | Project metadata (name, shortName, description, local code path, GitHub URL, tech stack, status, created date) |
 | `C:\Notes\Projects\<project-name>\Issues\` | Local issue tracking with `NNN-title.md` naming convention |
 | `C:\Code\` | Source code for all projects |
 | `C:\Code\Skill-Kit\` | **This repo** — portable skills, tools, and scripts |
@@ -178,6 +178,7 @@ When creating `meta.md` for a project in `C:\Notes\Projects\<project>\`:
 ```markdown
 ---
 name: <Project Name>
+shortName: <ABC>
 description: <One-line description>
 status: active | paused | done | archived
 created: YYYY-MM-DD

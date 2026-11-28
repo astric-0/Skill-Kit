@@ -27,6 +27,20 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `git`
 - **Installed at**: `~/.gemini/config/skills/skill-kit-manager/` (global)
 
+### fetch-issue
+- **Path**: `skills/fetch-issue/`
+- **Description**: Fetches a GitHub issue's details (title, body, labels, comments, attachments) and writes/updates a local issue.md with downloaded attachments. Can be triggered standalone or by init-issue.
+- **Dependencies**: None
+- **Required Tools**: `gh`, `curl`
+- **Installed at**: `~/.gemini/config/skills/fetch-issue/` (global)
+
+### init-issue
+- **Path**: `skills/init-issue/`
+- **Description**: Initializes a working session for a project issue. Detects project/issue from context, triggers fetch-issue, counts previous sessions, renames the conversation using the naming scheme (<SHORT>-<IssueID> - #<SessionCount>), and provides a summary.
+- **Dependencies**: `fetch-issue`
+- **Required Tools**: `gh`, `curl`
+- **Installed at**: `~/.gemini/config/skills/init-issue/` (global)
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)
@@ -45,6 +59,8 @@ All external tools required across all skills. Use this as a sanity check on a n
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
 | `git` | skill-kit-manager | `winget install Git.Git` | Version control — used for local commits to Skill-Kit |
+| `gh` | fetch-issue, init-issue | `winget install GitHub.cli` | GitHub CLI — fetches issues from GitHub repos |
+| `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 
 ## Setup
 
