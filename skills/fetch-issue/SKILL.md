@@ -27,7 +27,7 @@ Determine the project and issue number from one of these sources (in priority or
 3. **Ask the user** — if neither is available
 
 Read the project's `meta.md` to get the GitHub repo URL. Extract the owner/repo
-(e.g., `astric-0/yt-downloader`).
+(e.g., `<owner>/<repo>`).
 
 ### 2. Fetch the issue from GitHub
 

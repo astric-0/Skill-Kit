@@ -66,13 +66,24 @@ When you detect a new skill/tool/script, say:
 
 ### When User Says Yes — Procedure
 
-1. **Determine the target location:**
+1. **Pre-Archive Audit (MANDATORY before copying or modifying anything):**
+   Inspect every file being added or updated for:
+   - **Personal information**: Usernames, emails, personal machine paths (e.g., `C:\Users\<name>\...` instead of `$HOME` / `~`), personal repo names, or private identifiers.
+   - **Credentials & secrets**: API keys, tokens, passwords, connection strings, `.env` values, or auth headers.
+   - **Over-coupling / too rigidly structured**: Hardcoded assumptions tied to a single project, specific tech stack, or narrow folder layout that would break portability on another project or machine.
+
+   **If ANY of these are found:**
+   - **STOP** before making any changes to `Skill-Kit`.
+   - **Alert the user** with the exact findings (file, line/section, and why it's flagged).
+   - **Discuss with the user** how they want to handle it (e.g., parameterize it, use `$HOME`, replace with placeholders, or keep it as-is) and wait for their confirmation before proceeding.
+
+2. **Determine the target location:**
    - Full skills → `C:\Code\Skill-Kit\skills\<skill-name>\`
    - Standalone scripts → `C:\Code\Skill-Kit\shared\scripts\`
    - Shared tools → `C:\Code\Skill-Kit\shared\tools\`
    - PowerShell functions/modules → `C:\Code\Skill-Kit\shared\functions\`
 
-2. **Copy all related files** to the target location, preserving the standard structure:
+3. **Copy all related files** to the target location, preserving the standard structure:
    ```
    skills/<skill-name>/
    ├── SKILL.md
@@ -81,12 +92,12 @@ When you detect a new skill/tool/script, say:
    └── examples/      (if any)
    ```
 
-3. **Identify external tools and dependencies.** Inspect the skill's scripts and instructions. List every external CLI tool, command, or application the skill relies on. Examples:
+4. **Identify external tools and dependencies.** Inspect the skill's scripts and instructions. List every external CLI tool, command, or application the skill relies on. Examples:
    - CLI tools: `git`, `gh`, `node`, `npm`, `python`, `yt-dlp`, `ffmpeg`
    - PowerShell modules: `PSReadLine`, `Az`, etc.
    - System features: specific Windows features, services, etc.
 
-4. **Update `C:\Code\Skill-Kit\AGENTS.md`** — Add an entry under `## Skills Registry`:
+5. **Update `C:\Code\Skill-Kit\AGENTS.md`** — Add an entry under `## Skills Registry`:
    ```markdown
    ### <skill-name>
    - **Path**: `skills/<skill-name>/`
@@ -96,7 +107,7 @@ When you detect a new skill/tool/script, say:
    ```
    Also update the `## External Tool Dependencies` section with any new tools.
 
-5. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add the skill to the `skills` array:
+6. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add the skill to the `skills` array:
    ```json
    {
      "name": "<skill-name>",
@@ -107,9 +118,9 @@ When you detect a new skill/tool/script, say:
    }
    ```
 
-6. **Verify** the files were copied correctly by listing the target directory.
+7. **Verify** the files were copied correctly by listing the target directory.
 
-7. **Git commit** the changes in the Skill-Kit repo:
+8. **Git commit** the changes in the Skill-Kit repo:
    ```powershell
    Set-Location "C:\Code\Skill-Kit"
    git add -A

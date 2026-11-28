@@ -1,0 +1,75 @@
+---
+name: init-project
+description: >-
+  Scaffolds a new project following the workspace conventions: creates the
+  C:\Notes\Projects\<SHORT>\ folder with meta.md and Issues\, creates the code
+  directory under C:\Code\, and optionally initializes git and a GitHub repo.
+  Use when starting a brand new project.
+---
+
+# init-project
+
+Initializes a new project across both the Notes tracking workspace and the Code
+workspace.
+
+## Prerequisites
+
+- `git` (if initializing a local repository)
+- `gh` CLI authenticated (if creating a GitHub repository)
+
+## Procedure
+
+### 1. Gather Project Details
+
+Collect (or confirm) with the user before creating anything:
+- **Project Name**: Human-readable name (e.g., `YT Downloader`)
+- **Short Name**: 3-letter uppercase code (e.g., `YTD`) — used for `C:\Notes\Projects\<SHORT>\` and `<SHORT>-<IssueID>` session naming
+- **Code Folder Name**: Directory name under `C:\Code\` (e.g., `yt-downloader`)
+- **Description**: One-line summary
+- **Tech Stack**: Languages/frameworks (or `TBD`)
+- **GitHub Repo**: Whether to create a new public/private repo via `gh`, link an existing one, or skip for now
+
+Verify the short name isn't already used in `C:\Notes\Projects\`.
+
+### 2. Create Workspace Folders
+
+Create:
+- `C:\Notes\Projects\<SHORT>\Issues\`
+- `C:\Code\<code-folder-name>\`
+
+### 3. Create `meta.md`
+
+Write `C:\Notes\Projects\<SHORT>\meta.md`:
+
+```markdown
+---
+name: <Project Name>
+shortName: <SHORT>
+description: <One-line description>
+status: active
+created: <YYYY-MM-DD>
+---
+# <Project Name>
+
+## Paths
+- **Code**: `C:\Code\<code-folder-name>\`
+- **GitHub**: <repo URL or "_not yet created_">
+
+## Tech Stack
+- <technologies or "_To be decided_">
+
+## Notes
+<any initial context>
+```
+
+### 4. Initialize Git / GitHub (if requested)
+
+- If creating a GitHub repo:
+  ```powershell
+  gh repo create <repo-name> --<public|private> --description "<description>" --clone=false
+  ```
+- Initialize local git in `C:\Code\<code-folder-name>\` if requested (`git init` and add remote).
+
+### 5. Report
+
+Summarize the created paths, `meta.md` location, and GitHub repo URL (if created).

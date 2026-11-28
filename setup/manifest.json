@@ -22,11 +22,19 @@
     {
       "name": "init-issue",
       "path": "skills/init-issue",
-      "description": "Initializes a working session for a project issue with naming scheme and context summary",
+      "description": "Initializes and wraps up a working session for a project issue with naming scheme and context summary",
       "addedDate": "2026-11-28",
       "global": true,
       "requiredTools": ["gh", "curl"],
       "dependencies": ["fetch-issue"]
+    },
+    {
+      "name": "init-project",
+      "path": "skills/init-project",
+      "description": "Scaffolds a new project across Notes and Code directories with optional git and GitHub repo setup",
+      "addedDate": "2026-11-28",
+      "global": true,
+      "requiredTools": ["git", "gh"]
     }
   ],
   "shared": {

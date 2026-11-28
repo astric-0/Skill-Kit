@@ -112,6 +112,17 @@ Display to the user:
 
 This gives the user full context to start working immediately.
 
+## Closing / Wrapping Up a Session (`close-issue`)
+
+When the user finishes working on an issue for the session (e.g., says "wrap up", "close session", "we're done for today", or "close-issue"):
+
+1. **Update `issue.md` Session Log:**
+   - Replace `_In progress_` in the current session's row in `## Sessions` with a concise 1-line summary of what was accomplished.
+2. **Check Git Status:**
+   - If the project has a code repo (from `meta.md`), check `git status` and report any uncommitted changes or unpushed commits (do not commit/push automatically unless asked).
+3. **Summarize & Hand Off:**
+   - Briefly list what was completed in this session and what remains for the next session (`#<N+1>`).
+
 ## Notes
 
 - If the user says "refresh the issue" mid-session, trigger `fetch-issue` again

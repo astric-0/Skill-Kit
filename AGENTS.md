@@ -36,10 +36,17 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### init-issue
 - **Path**: `skills/init-issue/`
-- **Description**: Initializes a working session for a project issue. Detects project/issue from context, triggers fetch-issue, counts previous sessions, renames the conversation using the naming scheme (<SHORT>-<IssueID> - #<SessionCount>), and provides a summary.
+- **Description**: Initializes a working session for a project issue. Detects project/issue from context, triggers fetch-issue, counts previous sessions, renames the conversation using the naming scheme (<SHORT>-<IssueID> - #<SessionCount>), provides a summary, and handles session wrap-up (`close-issue`).
 - **Dependencies**: `fetch-issue`
 - **Required Tools**: `gh`, `curl`
 - **Installed at**: `~/.gemini/config/skills/init-issue/` (global)
+
+### init-project
+- **Path**: `skills/init-project/`
+- **Description**: Scaffolds a new project following workspace conventions (`C:\Notes\Projects\<SHORT>\meta.md`, `Issues\`, `C:\Code\<name>\`) and optionally initializes git and a GitHub repo.
+- **Dependencies**: None
+- **Required Tools**: `git`, `gh`
+- **Installed at**: `~/.gemini/config/skills/init-project/` (global)
 
 ## Shared Resources
 
@@ -58,8 +65,8 @@ All external tools required across all skills. Use this as a sanity check on a n
 
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
-| `git` | skill-kit-manager | `winget install Git.Git` | Version control — used for local commits to Skill-Kit |
-| `gh` | fetch-issue, init-issue | `winget install GitHub.cli` | GitHub CLI — fetches issues from GitHub repos |
+| `git` | skill-kit-manager, init-project | `winget install Git.Git` | Version control — used for local commits and project init |
+| `gh` | fetch-issue, init-issue, init-project | `winget install GitHub.cli` | GitHub CLI — fetches issues and creates repos |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 
 ## Setup
