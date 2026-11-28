@@ -2,7 +2,15 @@
   "name": "Skill-Kit",
   "version": "1.0.0",
   "description": "Portable collection of AI skills, tools, and automation scripts",
-  "skills": [],
+  "skills": [
+    {
+      "name": "skill-kit-manager",
+      "path": "skills/skill-kit-manager",
+      "description": "Watches for new skills/tools/scripts and prompts to archive them into the Skill-Kit project. Handles copying, indexing, and git commits.",
+      "addedDate": "2026-11-28",
+      "global": true
+    }
+  ],
   "shared": {
     "scripts": [],
     "tools": [],

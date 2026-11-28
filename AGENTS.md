@@ -20,15 +20,11 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ## Skills Registry
 
-<!-- Add entries here as skills are created -->
-<!-- Format:
-### skill-name
-- **Path**: `skills/<skill-name>/`
-- **Description**: What it does
-- **Dependencies**: Any shared scripts or tools it uses
--->
-
-_No skills registered yet._
+### skill-kit-manager
+- **Path**: `skills/skill-kit-manager/`
+- **Description**: Watches for new skills, tools, and scripts created in conversations and prompts the user to archive them into the Skill-Kit project. Handles copying files, updating this index, updating manifest.json, and git committing locally.
+- **Dependencies**: None
+- **Installed at**: `~/.gemini/config/skills/skill-kit-manager/` (global)
 
 ## Shared Resources
 
