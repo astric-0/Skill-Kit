@@ -1,0 +1,59 @@
+---
+name: skill-author
+description: >-
+  Authors new Antigravity skills from scratch, from the current conversation's
+  solved steps, or retrospectively from a past conversation or issue session.
+  Use when the user asks to create a skill, turn a fix/workflow into a skill,
+  or extract a reusable skill from a previous chat or issue.
+---
+
+# skill-author
+
+Creates clean, reusable Antigravity skills — either from a new idea or by
+distilling a problem you already solved in this or a previous conversation.
+
+## Modes
+
+### Mode 1: From Current Conversation
+1. Review the steps taken in the current chat.
+2. Separate **trial-and-error / debugging noise** from the **final working solution**.
+3. Generalize one-off values (specific repo names, file paths, IDs) into placeholders or parameters.
+
+### Mode 2: From a Past Conversation or Issue
+1. Locate the target conversation:
+   - Use the `conversations` skill (`ListConversations`) to find sessions matching a project/issue (e.g., `YTD-3 - #1`) or topic.
+   - Optionally check `issue.md` under `C:\Notes\Projects\<SHORT>\Issues\` for session logs.
+2. Inspect its transcript at:
+   `~/.gemini/antigravity-cli/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`
+   (read only the relevant sections/turns).
+3. Extract the working procedure, ignoring failed attempts, and generalize it.
+
+### Mode 3: From Scratch
+1. Clarify the trigger, inputs, steps, and expected output with the user.
+2. Structure it into a repeatable runbook.
+
+## Authoring Standards
+
+1. **Directory layout** under `~/.gemini/config/skills/<skill-name>/`:
+   ```text
+   <skill-name>/
+   ├── SKILL.md       # Required: YAML frontmatter + concise instructions
+   ├── scripts/       # Optional: complex or multi-line commands/scripts
+   ├── resources/     # Optional: templates or configs
+   └── examples/      # Optional: usage examples
+   ```
+2. **Frontmatter**:
+   - `name`: lowercase, hyphenated (`<skill-name>`).
+   - `description`: third-person, clearly stating **what** it does and **when** to trigger it (used for progressive disclosure).
+3. **Keep `SKILL.md` lean**:
+   - Avoid explaining general concepts the agent already knows.
+   - Put bulky scripts in `scripts/` and reference them with relative links.
+   - Include a **Verification** step so the agent can confirm success.
+4. **Portability**:
+   - Avoid personal usernames, credentials, or single-project hardcoding (use `$HOME`, `~`, or placeholders).
+
+## Procedure
+
+1. **Draft & Preview:** Present the proposed `<skill-name>`, directory layout, `SKILL.md` contents, and any scripts to the user for quick review.
+2. **Write Files:** Once confirmed (or if the user asked to create directly), write the files to `~/.gemini/config/skills/<skill-name>/`.
+3. **Handoff to `skill-kit-manager`:** Trigger `skill-kit-manager` to run the Pre-Archive Audit and ask the user if they want to archive and commit the new skill to `Skill-Kit`.

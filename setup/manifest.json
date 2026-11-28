@@ -35,6 +35,14 @@
       "addedDate": "2026-11-28",
       "global": true,
       "requiredTools": ["git", "gh"]
+    },
+    {
+      "name": "skill-author",
+      "path": "skills/skill-author",
+      "description": "Authors new Antigravity skills from scratch, current conversation, or past conversations/issues",
+      "addedDate": "2026-11-28",
+      "global": true,
+      "requiredTools": []
     }
   ],
   "shared": {

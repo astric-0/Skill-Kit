@@ -48,6 +48,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `git`, `gh`
 - **Installed at**: `~/.gemini/config/skills/init-project/` (global)
 
+### skill-author
+- **Path**: `skills/skill-author/`
+- **Description**: Authors new Antigravity skills from scratch, from the current conversation's solved steps, or retrospectively from a past conversation or issue session.
+- **Dependencies**: None
+- **Required Tools**: None
+- **Installed at**: `~/.gemini/config/skills/skill-author/` (global)
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)
