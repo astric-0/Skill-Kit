@@ -61,7 +61,15 @@
       "requiredTools": ["powershell"]
     }
   ],
-  "commands": [],
+  "commands": [
+    {
+      "name": "init-issue",
+      "path": "commands/init-issue",
+      "description": "Initializes work on a project issue (Edge, Notes folder, VS Code, Git branch, Monthly log)",
+      "addedDate": "2026-11-29",
+      "requiredTools": ["powershell", "git", "gh"]
+    }
+  ],
   "shared": {
     "scripts": [],
     "tools": [],

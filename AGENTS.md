@@ -71,7 +71,12 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ## Commands Registry
 
-_No commands archived yet._
+### init-issue
+- **Path**: `commands/init-issue/`
+- **Description**: Initializes work on a project issue from terminal or `Win + R` (`.ps1` + `.cmd` pair).
+- **Steps**: `edge`, `folder`, `notes`, `git`, `log`
+- **Required Tools**: `powershell`, `git`, `gh` (optional, for title lookup), `code` (optional, VS Code)
+- **Installed at**: `C:\Commands\`
 
 ## Shared Resources
 
