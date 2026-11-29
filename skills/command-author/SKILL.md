@@ -35,9 +35,9 @@ For multi-step workflow commands (e.g., `init-issue`), structure the `.ps1` usin
 2. **Two Launch Modes:**
    - **Interactive menu mode** (no step argument, e.g., `Win + R` → `<command-name>`):
      1. Display the numbered list of steps as a menu.
-     2. Accept a CSV of step numbers or names (e.g., `1,2,3`, `edge,folder,notes`, or `all`).
-     3. Prompt once upfront for any required inputs (e.g., issue ID, project).
-     4. Execute all selected steps directly **without** asking `y/n` before each step.
+     2. Accept a CSV of step numbers or names (e.g., `1,2,3`, `edge,folder,notes`), `all`, or **empty (`Enter`)**:
+        - `1,2,3` / `all` → prompt once upfront for required inputs, then execute all selected steps directly **without** asking `y/n` before each step.
+        - **Empty (`Enter`)** → prompt once upfront for required inputs, then ask `[Y/n]` before each step (pressing `Enter` runs the step, `n` skips it).
    - **Direct CLI mode** (e.g., `<command-name> 1,2,3` or `<command-name> edge,folder,notes`):
      1. Parse the step selection directly from the first argument (and optional flags/positional args for inputs).
      2. Prompt only for any missing required inputs.

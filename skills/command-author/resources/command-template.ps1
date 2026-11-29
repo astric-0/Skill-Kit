@@ -28,12 +28,17 @@ function Show-StepMenu {
     foreach ($s in $Steps) {
         Write-Host ("  [{0}] {1,-10} - {2}" -f $s.Index, $s.Name, $s.Label)
     }
-    Write-Host "  [all]          - Run all steps"
+    Write-Host "  [all]          - Run all steps (no prompts)"
+    Write-Host "  [Enter]        - Ask [Y/n] before each step"
     Write-Host ""
 }
 
 function Resolve-SelectedSteps {
     param([string]$InputCsv)
+
+    if ([string]::IsNullOrWhiteSpace($InputCsv)) {
+        return $Steps
+    }
 
     $tokens = $InputCsv -split ',' | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ -ne '' }
     if ($tokens -contains 'all') {
@@ -54,9 +59,13 @@ function Resolve-SelectedSteps {
 }
 
 try {
+    $AskEachStep = $false
     if ($IsInteractive) {
         Show-StepMenu
-        $StepsArg = Read-Host "Select steps (e.g. 1,2 or stepone,steptwo or all)"
+        $StepsArg = Read-Host "Select steps (e.g. 1,2 | stepone,steptwo | all | Enter for Y/n)"
+        if ([string]::IsNullOrWhiteSpace($StepsArg)) {
+            $AskEachStep = $true
+        }
     }
 
     $selectedSteps = Resolve-SelectedSteps -InputCsv $StepsArg
@@ -69,6 +78,13 @@ try {
     # Example: $context.IssueId = Read-Host "Enter Issue ID"
 
     foreach ($step in $selectedSteps) {
+        if ($AskEachStep) {
+            $ans = Read-Host "`nRun [$($step.Index)] $($step.Name) - $($step.Label)? [Y/n]"
+            if (-not [string]::IsNullOrWhiteSpace($ans) -and $ans.Trim().ToLower() -notin @('y', 'yes')) {
+                Write-Host "  Skipped [$($step.Index)] $($step.Name)." -ForegroundColor DarkGray
+                continue
+            }
+        }
         Write-Host ""
         Write-Host "--> [$($step.Index)] $($step.Name): $($step.Label)" -ForegroundColor Yellow
         & $step.Action $context
