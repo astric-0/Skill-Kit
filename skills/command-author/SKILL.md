@@ -16,6 +16,7 @@ Creates user-facing terminal and `Win + R` commands in `C:\Commands\`.
 1. **Read Context First:** Inspect the current conversation for context about the command being built (paths, tools, workflows, project conventions).
 2. **Collaborate & Suggest:** Understand the goal, suggest complementary features that naturally go alongside it, and **ask simple clarifying questions** whenever requirements or inputs are ambiguous instead of guessing.
 3. **Pattern Fit Check (Guide, Not Dogma):** Use the multi-step command pattern below as the default structure, **not** a rigid rule. **Always actively evaluate** whether the command's requirements actually fit a multi-step workflow (vs. a single-step target/opener launcher like `notes`/`repo`, a one-shot utility, or another shape). If it does **not** fit—or forcing it into steps would hurt UX—**proactively object, explain your concern and tradeoff, and reason with the user** on a better design before writing code.
+4. **Tool- & Model-Agnostic Output (MANDATORY):** Commands you create in `C:\Commands\` must be standalone Windows utilities (`.ps1` + `.cmd`) that are completely independent of whichever AI CLI, agent, or model authored them—never depend on AI-harness environment variables, internal APIs, or tool-specific paths.
 
 ## Packaging & Location
 

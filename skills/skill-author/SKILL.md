@@ -49,7 +49,10 @@ Creates clean, reusable Agent Skills (`SKILL.md` standard) — either from a new
    - Avoid explaining general concepts the agent already knows.
    - Put bulky scripts in `scripts/` and reference them with relative links.
    - Include a **Verification** step so the agent can confirm success.
-4. **Portability**:
+4. **Tool- & Model-Agnostic Output (MANDATORY):**
+   - Skills you author must work across AI CLIs and models (Antigravity, Copilot CLI, Claude Code, etc.), never tied to the tool that created them.
+   - Avoid hardcoding agent-specific paths, env vars, or APIs (e.g., `~/.gemini/`, `ANTIGRAVITY_*`, `~/.copilot/`). If an optional step relies on a host-specific capability (like renaming a session or reading past transcripts), instruct the agent to check the active setup's docs/capabilities and report to the user if unsupported.
+5. **Portability**:
    - Avoid personal usernames, credentials, or single-project hardcoding (use `$HOME`, `~`, or placeholders).
 
 ## Procedure
