@@ -76,6 +76,20 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `git`, `gh`
 - **Installed at**: `~/.gemini/config/skills/release/` (global)
 
+### close-issue
+- **Path**: `skills/close-issue/`
+- **Description**: Closes or wraps up a project issue session: verifies the local issue branch, checks repository standards and PR templates, generates `pr-description.md` in the issue folder, and updates the `issue.md` session log.
+- **Dependencies**: None
+- **Required Tools**: `git`
+- **Installed at**: `~/.gemini/config/skills/close-issue/` (global)
+
+### post-pr
+- **Path**: `skills/post-pr/`
+- **Description**: Validates `pr-description.md` against the remote repository's PR template, integrates test evidence from `<issue-dir>/testing/self-testing.md` (opening a draft PR in the browser if local images need upload), and creates the GitHub PR via `gh`.
+- **Dependencies**: `close-issue`
+- **Required Tools**: `git`, `gh`
+- **Installed at**: `~/.gemini/config/skills/post-pr/` (global)
+
 ## Commands Registry
 
 ### init-issue
@@ -123,8 +137,8 @@ All external tools required across all skills. Use this as a sanity check on a n
 
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
-| `git` | skill-kit-manager, init-project, release | `winget install Git.Git` | Version control — used for local commits, tags, and project init |
-| `gh` | fetch-issue, init-issue, init-project, add-issue, release | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, and releases |
+| `git` | skill-kit-manager, init-project, release, close-issue, post-pr | `winget install Git.Git` | Version control — used for local commits, tags, and project init |
+| `gh` | fetch-issue, init-issue, init-project, add-issue, release, post-pr | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, PRs, and releases |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 
 ## Setup

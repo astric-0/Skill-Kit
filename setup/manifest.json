@@ -67,6 +67,23 @@
       "addedDate": "2026-11-29",
       "global": true,
       "requiredTools": ["git", "gh"]
+    },
+    {
+      "name": "close-issue",
+      "path": "skills/close-issue",
+      "description": "Verifies local issue branch, checks repo standards/PR templates, generates pr-description.md in the issue folder, and updates issue.md session log",
+      "addedDate": "2026-11-30",
+      "global": true,
+      "requiredTools": ["git"]
+    },
+    {
+      "name": "post-pr",
+      "path": "skills/post-pr",
+      "description": "Validates pr-description.md against remote PR template, integrates testing/self-testing.md evidence, and creates the GitHub PR via gh",
+      "addedDate": "2026-11-30",
+      "global": true,
+      "requiredTools": ["git", "gh"],
+      "dependencies": ["close-issue"]
     }
   ],
   "commands": [
