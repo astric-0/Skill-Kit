@@ -149,6 +149,16 @@ When you detect a new skill/tool/script, say:
    - For updates to existing skills use: `git commit -m "Update skill: <skill-name> — <what changed>"`
    - Always commit and push after any change to the Skill-Kit repo (adds, updates, removals), provided a remote is configured.
 
+9. **Report the Sync Explicitly (MANDATORY):**
+   After every sync to `Skill-Kit`, ALWAYS include a dedicated **Skill-Kit Sync Report** section in your response (never omit it or bury it in a generic summary):
+   ```markdown
+   ### 🧰 Skill-Kit Sync Report
+   - **Copied:** `<source>` → `C:\Code\Skill-Kit\<target>` (list files)
+   - **Updated:** `AGENTS.md`, `setup/manifest.json` (or "None")
+   - **Commit:** `<commit-hash>` — `<commit message>`
+   - **Push:** `origin/<branch>` (success / skipped — no remote)
+   ```
+
 ## Tool Dependency Tracking
 
 **This is critical for portability.** Every skill, script, and tool in Skill-Kit may depend on external CLIs or applications being installed. You MUST track these so that setting up on a new machine is painless.
