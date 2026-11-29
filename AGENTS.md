@@ -69,6 +69,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `powershell`
 - **Installed at**: `~/.gemini/config/skills/command-author/` (global)
 
+### release
+- **Path**: `skills/release/`
+- **Description**: Repo-independent release workflow that auto-detects project tooling or CI release workflows, drafts version bumps and notes, confirms the plan, then tags and creates a draft GitHub Release.
+- **Dependencies**: None
+- **Required Tools**: `git`, `gh`
+- **Installed at**: `~/.gemini/config/skills/release/` (global)
+
 ## Commands Registry
 
 ### init-issue
@@ -116,8 +123,8 @@ All external tools required across all skills. Use this as a sanity check on a n
 
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
-| `git` | skill-kit-manager, init-project | `winget install Git.Git` | Version control — used for local commits and project init |
-| `gh` | fetch-issue, init-issue, init-project, add-issue | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues and creates repos |
+| `git` | skill-kit-manager, init-project, release | `winget install Git.Git` | Version control — used for local commits, tags, and project init |
+| `gh` | fetch-issue, init-issue, init-project, add-issue, release | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, and releases |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 
 ## Setup

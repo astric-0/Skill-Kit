@@ -59,6 +59,14 @@
       "addedDate": "2026-11-29",
       "global": true,
       "requiredTools": ["powershell"]
+    },
+    {
+      "name": "release",
+      "path": "skills/release",
+      "description": "Repo-independent release workflow that auto-detects build tooling or CI workflows, drafts version bumps/notes, and creates draft GitHub Releases",
+      "addedDate": "2026-11-29",
+      "global": true,
+      "requiredTools": ["git", "gh"]
     }
   ],
   "commands": [
