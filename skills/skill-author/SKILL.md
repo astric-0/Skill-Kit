@@ -1,16 +1,15 @@
 ---
 name: skill-author
 description: >-
-  Authors new Antigravity skills from scratch, from the current conversation's
-  solved steps, or retrospectively from a past conversation or issue session.
-  Use when the user asks to create a skill, turn a fix/workflow into a skill,
-  or extract a reusable skill from a previous chat or issue.
+  Authors new Agent Skills from scratch, from the current conversation's solved
+  steps, or retrospectively from a past conversation or issue session. Use when
+  the user asks to create a skill, turn a fix/workflow into a skill, or extract
+  a reusable skill from a previous chat or issue.
 ---
 
 # skill-author
 
-Creates clean, reusable Antigravity skills — either from a new idea or by
-distilling a problem you already solved in this or a previous conversation.
+Creates clean, reusable Agent Skills (`SKILL.md` standard) — either from a new idea or by distilling a problem you already solved in this or a previous conversation.
 
 ## Modes
 
@@ -20,13 +19,11 @@ distilling a problem you already solved in this or a previous conversation.
 3. Generalize one-off values (specific repo names, file paths, IDs) into placeholders or parameters.
 
 ### Mode 2: From a Past Conversation or Issue
-1. Locate the target conversation:
-   - Use the `conversations` skill (`ListConversations`) to find sessions matching a project/issue (e.g., `YTD-3 - #1`) or topic.
+1. Locate the target conversation using the current tool's capabilities:
+   - Check if the active CLI/agent exposes a conversation history tool or local session logs (e.g., Antigravity's `conversations` skill + `transcript.jsonl`, or the active tool's own session storage).
    - Optionally check `issue.md` under `C:\Notes\Projects\<SHORT>\Issues\` for session logs.
-2. Inspect its transcript at:
-   `~/.gemini/antigravity-cli/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`
-   (read only the relevant sections/turns).
-3. Extract the working procedure, ignoring failed attempts, and generalize it.
+   - If past transcripts aren't accessible in the current tool, tell the user and ask them to paste or point to the relevant context.
+2. Extract the working procedure, ignoring failed attempts, and generalize it.
 
 ### Mode 3: From Scratch
 1. Clarify the trigger, inputs, steps, and expected output with the user.
@@ -34,7 +31,10 @@ distilling a problem you already solved in this or a previous conversation.
 
 ## Authoring Standards
 
-1. **Directory layout** under `~/.gemini/config/skills/<skill-name>/`:
+1. **Resolve Target Skill Directory Dynamically:**
+   - Do **not** hardcode a single tool's path. Check the current agent/CLI setup, docs, or existing skill folders to determine where skills are loaded from (e.g., `~/.gemini/config/skills/`, `~/.copilot/skills/`, `~/.claude/skills/`, `.github/skills/`, or project-local skill dirs).
+   - If multiple or unclear, ask the user where to install the skill.
+2. **Directory layout** under `<skills-dir>/<skill-name>/`:
    ```text
    <skill-name>/
    ├── SKILL.md       # Required: YAML frontmatter + concise instructions
@@ -55,5 +55,5 @@ distilling a problem you already solved in this or a previous conversation.
 ## Procedure
 
 1. **Draft & Preview:** Present the proposed `<skill-name>`, directory layout, `SKILL.md` contents, and any scripts to the user for quick review.
-2. **Write Files:** Once confirmed (or if the user asked to create directly), write the files to `~/.gemini/config/skills/<skill-name>/`.
+2. **Write Files:** Once confirmed (or if the user asked to create directly), write the files to `<skills-dir>/<skill-name>/`.
 3. **Handoff to `skill-kit-manager`:** Trigger `skill-kit-manager` to run the Pre-Archive Audit and ask the user if they want to archive and commit the new skill to `Skill-Kit`.

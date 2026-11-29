@@ -19,7 +19,7 @@ initialization flow including data fetch, session naming, and context summary.
 - `gh` CLI authenticated
 - `fetch-issue` skill available
 - Project must have a `meta.md` in `C:\Notes\Projects\<shortName>\`
-- Conversations API available via `$env:ANTIGRAVITY_LS_ADDRESS`
+- *(Optional)* Active CLI/agent supports programmatic session renaming (e.g., Antigravity Conversations API via `$env:ANTIGRAVITY_LS_ADDRESS`, or the current tool's rename mechanism)
 
 ## Procedure
 
@@ -64,15 +64,18 @@ If there's no Sessions section yet, this is session #1.
 
 ### 5. Rename the conversation
 
-Use the Conversations API to rename the current session:
+Check the current agent/CLI environment and docs to see if the session can be renamed programmatically:
 
-```powershell
-curl -sS -X POST "http://$env:ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/UpdateConversation" `
-  -H "Content-Type: application/json" `
-  -H "Connect-Protocol-Version: 1" `
-  -H "x-antigravity-csrf-token: $env:ANTIGRAVITY_CSRF_TOKEN" `
-  -d "{`"conversationId`": `"$env:ANTIGRAVITY_CONVERSATION_ID`", `"annotations`": {`"title`": `"<SHORT>-<IssueID> - #<SessionCount>`"}}"
-```
+- **If in Antigravity (`$env:ANTIGRAVITY_LS_ADDRESS` is set):**
+  ```powershell
+  curl -sS -X POST "http://$env:ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/UpdateConversation" `
+    -H "Content-Type: application/json" `
+    -H "Connect-Protocol-Version: 1" `
+    -H "x-antigravity-csrf-token: $env:ANTIGRAVITY_CSRF_TOKEN" `
+    -d "{`"conversationId`": `"$env:ANTIGRAVITY_CONVERSATION_ID`", `"annotations`": {`"title`": `"<SHORT>-<IssueID> - #<SessionCount>`"}}"
+  ```
+- **If in another CLI/tool (e.g., Copilot CLI, Claude Code):** Use that tool's documented session-rename command/API if one exists.
+- **If session renaming is NOT supported or fails:** Do **not** fail silently — explicitly report to the user that automatic session renaming isn't available in the current setup, share the target name (`<SHORT>-<IssueID> - #<SessionCount>`), and let the user decide how to handle it (e.g., rename manually or skip).
 
 Session naming format: `<SHORT>-<IssueID> - #<SessionCount>`
 Examples:
