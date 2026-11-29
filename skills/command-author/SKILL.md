@@ -15,7 +15,7 @@ Creates user-facing terminal and `Win + R` commands in `C:\Commands\`.
 
 1. **Read Context First:** Inspect the current conversation for context about the command being built (paths, tools, workflows, project conventions).
 2. **Collaborate & Suggest:** Understand the goal, suggest complementary features that naturally go alongside it, and **ask simple clarifying questions** whenever requirements or inputs are ambiguous instead of guessing.
-3. **Pattern Is a Guide, Not Dogma:** Use the multi-step command pattern below as the default structure, **not** a rigid rule. If a command is simpler (e.g., a single-purpose launcher) or needs a different UX, **ask, object, and reason with the user** before forcing it into steps.
+3. **Pattern Fit Check (Guide, Not Dogma):** Use the multi-step command pattern below as the default structure, **not** a rigid rule. **Always actively evaluate** whether the command's requirements actually fit a multi-step workflow (vs. a single-step target/opener launcher like `notes`/`repo`, a one-shot utility, or another shape). If it does **not** fit—or forcing it into steps would hurt UX—**proactively object, explain your concern and tradeoff, and reason with the user** on a better design before writing code.
 
 ## Packaging & Location
 
@@ -47,10 +47,11 @@ For multi-step workflow commands (e.g., `init-issue`), structure the `.ps1` usin
 
 ## Procedure
 
-1. **Gather Context & Clarify:**
+1. **Gather Context, Check Pattern Fit & Clarify:**
    - Review the chat and workspace context.
-   - Propose the command name, steps, required inputs, and any helpful complementary features.
-   - Ask simple questions for any unclear details (inputs, defaults, edge cases, or whether the multi-step pattern fits).
+   - **Check pattern fit:** Decide if the multi-step pattern fits cleanly; if not, raise your concern and propose an alternative shape first.
+   - Propose the command name, steps/options, required inputs, and any helpful complementary features.
+   - Ask simple questions for any unclear details (inputs, defaults, edge cases).
 2. **Draft & Preview:** Show the proposed step list, inputs, and behavior to the user for quick confirmation.
 3. **Write Files:**
    - Create `C:\Commands\<command-name>.ps1` and `C:\Commands\<command-name>.cmd` using the templates in `resources/`.
