@@ -23,27 +23,32 @@ The user organizes work across two root directories:
 | `C:\Notes\Projects\<project-name>\meta.md` | Project metadata (name, shortName, description, local code path, GitHub URL, tech stack, status, created date) |
 | `C:\Notes\Projects\<project-name>\Issues\` | Local issue tracking with `NNN-title.md` naming convention |
 | `C:\Code\` | Source code for all projects |
-| `C:\Code\Skill-Kit\` | **This repo** — portable skills, tools, and scripts |
+| `C:\Commands\` | User terminal & `Win + R` commands (`.ps1` + `.cmd` pairs, on User `PATH`) |
+| `C:\Code\Skill-Kit\` | **This repo** — portable skills, commands, tools, and scripts |
 
 ## Skill-Kit Project Structure
 
 ```
 C:\Code\Skill-Kit\
 ├── README.md
-├── AGENTS.md              # AI-readable master index — UPDATE this when adding skills
+├── AGENTS.md              # AI-readable master index — UPDATE this when adding skills or commands
 ├── skills/
 │   └── <skill-name>/
 │       ├── SKILL.md       # Standard skill definition
 │       ├── scripts/       # Skill-specific scripts
 │       ├── resources/     # Templates, configs
 │       └── examples/      # Usage examples
+├── commands/
+│   └── <command-name>/
+│       ├── <command-name>.ps1   # Command logic
+│       └── <command-name>.cmd   # Win+R / CLI shim
 ├── shared/
 │   ├── scripts/           # Shared PowerShell/shell scripts
 │   ├── tools/             # Shared utilities
 │   └── functions/         # Common PowerShell functions/modules
 └── setup/
-    ├── install.ps1        # Deploys skills to ~/.gemini or target location
-    └── manifest.json      # Skills registry for automation
+    ├── install.ps1        # Deploys skills to ~/.gemini and commands to C:\Commands
+    └── manifest.json      # Skills & commands registry for automation
 ```
 
 ## Core Behavior: Watch for New Skills
@@ -51,9 +56,10 @@ C:\Code\Skill-Kit\
 **This is your primary responsibility.** Whenever ANY of the following happens in a conversation, you MUST ask the user if they want to add it to Skill-Kit:
 
 1. **A new skill is created** (via `define_subagent`, writing a `SKILL.md`, or creating files in `~/.gemini/`)
-2. **A new PowerShell script or function is written** that could be reusable
-3. **A new tool or utility is created** that solves a general problem
-4. **A new automation workflow is built** that could apply to other projects
+2. **A new user command is created** in `C:\Commands\` (e.g., via `command-author`, `.ps1` + `.cmd` pair)
+3. **A new PowerShell script or function is written** that could be reusable
+4. **A new tool or utility is created** that solves a general problem
+5. **A new automation workflow is built** that could apply to other projects
 
 ### Prompt Template
 
@@ -79,6 +85,7 @@ When you detect a new skill/tool/script, say:
 
 2. **Determine the target location:**
    - Full skills → `C:\Code\Skill-Kit\skills\<skill-name>\`
+   - User commands → `C:\Code\Skill-Kit\commands\<command-name>\` (containing `<command-name>.ps1` and `<command-name>.cmd`)
    - Standalone scripts → `C:\Code\Skill-Kit\shared\scripts\`
    - Shared tools → `C:\Code\Skill-Kit\shared\tools\`
    - PowerShell functions/modules → `C:\Code\Skill-Kit\shared\functions\`
@@ -97,21 +104,31 @@ When you detect a new skill/tool/script, say:
    - PowerShell modules: `PSReadLine`, `Az`, etc.
    - System features: specific Windows features, services, etc.
 
-5. **Update `C:\Code\Skill-Kit\AGENTS.md`** — Add an entry under `## Skills Registry`:
-   ```markdown
-   ### <skill-name>
-   - **Path**: `skills/<skill-name>/`
-   - **Description**: <what it does>
-   - **Dependencies**: <any shared scripts or tools it uses, or "None">
-   - **Required Tools**: <list of external CLIs/apps, e.g. `git`, `gh` — or "None">
-   ```
+5. **Update `C:\Code\Skill-Kit\AGENTS.md`**:
+   - For skills, add an entry under `## Skills Registry`:
+     ```markdown
+     ### <skill-name>
+     - **Path**: `skills/<skill-name>/`
+     - **Description**: <what it does>
+     - **Dependencies**: <any shared scripts or tools it uses, or "None">
+     - **Required Tools**: <list of external CLIs/apps, e.g. `git`, `gh` — or "None">
+     ```
+   - For commands, add an entry under `## Commands Registry`:
+     ```markdown
+     ### <command-name>
+     - **Path**: `commands/<command-name>/`
+     - **Description**: <what it does>
+     - **Steps**: <comma-separated step names, or "Single-step">
+     - **Required Tools**: <list of external CLIs/apps, or "None">
+     - **Installed at**: `C:\Commands\`
+     ```
    Also update the `## External Tool Dependencies` section with any new tools.
 
-6. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add the skill to the `skills` array:
+6. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add the skill to the `skills` array or the command to the `commands` array:
    ```json
    {
-     "name": "<skill-name>",
-     "path": "skills/<skill-name>",
+     "name": "<skill-or-command-name>",
+     "path": "skills/<name> | commands/<name>",
      "description": "<what it does>",
      "addedDate": "<ISO date>",
      "requiredTools": ["tool1", "tool2"]
@@ -127,6 +144,7 @@ When you detect a new skill/tool/script, say:
    git commit -m "Add skill: <skill-name>"
    git push
    ```
+   - For commands use: `git commit -m "Add command: <command-name>"`
    - For shared scripts/tools use: `git commit -m "Add shared script: <name>"`
    - For updates to existing skills use: `git commit -m "Update skill: <skill-name> — <what changed>"`
    - Always commit and push after any change to the Skill-Kit repo (adds, updates, removals), provided a remote is configured.

@@ -51,8 +51,17 @@
       "addedDate": "2026-11-28",
       "global": true,
       "requiredTools": ["gh"]
+    },
+    {
+      "name": "command-author",
+      "path": "skills/command-author",
+      "description": "Authors reusable Windows terminal and Win+R commands in C:\\Commands\\ as .ps1 + .cmd pairs with a multi-step menu/CLI pattern",
+      "addedDate": "2026-11-29",
+      "global": true,
+      "requiredTools": ["powershell"]
     }
   ],
+  "commands": [],
   "shared": {
     "scripts": [],
     "tools": [],

@@ -1,67 +1,90 @@
 # Skill-Kit Installer
-# Deploys skills from this repo to the Antigravity global config directory
-# Usage: .\install.ps1 [-SkillName <name>] [-All] [-TargetDir <path>]
+# Deploys skills to Antigravity global config and commands to C:\Commands
+# Usage: .\install.ps1 [-SkillName <name>] [-CommandName <name>] [-All] [-TargetDir <path>] [-CommandsDir <path>]
 
 param(
     [string]$SkillName,
+    [string]$CommandName,
     [switch]$All,
-    [string]$TargetDir = "$HOME\.gemini\config\skills"
+    [string]$TargetDir = "$HOME\.gemini\config\skills",
+    [string]$CommandsDir = "C:\Commands"
 )
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $skillsDir = Join-Path $repoRoot "skills"
-$manifest = Get-Content (Join-Path $PSScriptRoot "manifest.json") | ConvertFrom-Json
+$commandsSrcDir = Join-Path $repoRoot "commands"
 
 Write-Host "=== Skill-Kit Installer ===" -ForegroundColor Cyan
-Write-Host "Source:  $skillsDir"
-Write-Host "Target:  $TargetDir"
+Write-Host "Skills Target:   $TargetDir"
+Write-Host "Commands Target: $CommandsDir"
 Write-Host ""
 
-if (-not (Test-Path $TargetDir)) {
-    New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
-    Write-Host "Created target directory: $TargetDir" -ForegroundColor Yellow
+function Ensure-Dir {
+    param([string]$Path)
+    if (-not (Test-Path $Path)) {
+        New-Item -ItemType Directory -Force -Path $Path | Out-Null
+        Write-Host "Created directory: $Path" -ForegroundColor Yellow
+    }
+}
+
+function Ensure-CommandsOnPath {
+    param([string]$Dir)
+    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+    $parts = ($userPath -split ';') | Where-Object { $_ -ne '' }
+    if ($parts -notcontains $Dir) {
+        [Environment]::SetEnvironmentVariable("Path", (($parts + $Dir) -join ';'), "User")
+        Write-Host "  [PATH] Added $Dir to User PATH" -ForegroundColor Yellow
+    }
 }
 
 function Install-Skill {
     param([string]$Name)
-    
+    Ensure-Dir -Path $TargetDir
     $src = Join-Path $skillsDir $Name
     $dst = Join-Path $TargetDir $Name
-    
     if (-not (Test-Path $src)) {
         Write-Host "  [SKIP] Skill '$Name' not found at $src" -ForegroundColor Red
         return
     }
-    
-    if (Test-Path $dst) {
-        Remove-Item -Recurse -Force $dst
-    }
-    
+    if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
     Copy-Item -Recurse -Force $src $dst
-    Write-Host "  [OK]   $Name -> $dst" -ForegroundColor Green
+    Write-Host "  [OK]   Skill: $Name -> $dst" -ForegroundColor Green
+}
+
+function Install-UserCommand {
+    param([string]$Name)
+    Ensure-Dir -Path $CommandsDir
+    Ensure-CommandsOnPath -Dir $CommandsDir
+    $src = Join-Path $commandsSrcDir $Name
+    if (-not (Test-Path $src)) {
+        Write-Host "  [SKIP] Command '$Name' not found at $src" -ForegroundColor Red
+        return
+    }
+    Copy-Item -Force (Join-Path $src "*") $CommandsDir
+    Write-Host "  [OK]   Command: $Name -> $CommandsDir" -ForegroundColor Green
 }
 
 if ($All) {
     $skills = Get-ChildItem -Directory $skillsDir -ErrorAction SilentlyContinue
-    if ($skills.Count -eq 0) {
-        Write-Host "No skills found in $skillsDir" -ForegroundColor Yellow
-    } else {
-        foreach ($skill in $skills) {
-            Install-Skill -Name $skill.Name
-        }
-        Write-Host "`nInstalled $($skills.Count) skill(s)." -ForegroundColor Green
-    }
-} elseif ($SkillName) {
-    Install-Skill -Name $SkillName
+    foreach ($skill in $skills) { Install-Skill -Name $skill.Name }
+
+    $cmds = Get-ChildItem -Directory $commandsSrcDir -ErrorAction SilentlyContinue
+    foreach ($cmd in $cmds) { Install-UserCommand -Name $cmd.Name }
+
+    Write-Host "`nInstalled $($skills.Count) skill(s) and $($cmds.Count) command(s)." -ForegroundColor Green
+} elseif ($SkillName -or $CommandName) {
+    if ($SkillName) { Install-Skill -Name $SkillName }
+    if ($CommandName) { Install-UserCommand -Name $CommandName }
     Write-Host "`nDone." -ForegroundColor Green
 } else {
     Write-Host "Usage:" -ForegroundColor Yellow
-    Write-Host "  .\install.ps1 -All                # Install all skills"
-    Write-Host "  .\install.ps1 -SkillName <name>   # Install a specific skill"
+    Write-Host "  .\install.ps1 -All                  # Install all skills and commands"
+    Write-Host "  .\install.ps1 -SkillName <name>     # Install a specific skill"
+    Write-Host "  .\install.ps1 -CommandName <name>   # Install a specific command"
     Write-Host ""
     Write-Host "Available skills:"
-    $skills = Get-ChildItem -Directory $skillsDir -ErrorAction SilentlyContinue
-    foreach ($skill in $skills) {
-        Write-Host "  - $($skill.Name)"
-    }
+    Get-ChildItem -Directory $skillsDir -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  - $($_.Name)" }
+    Write-Host ""
+    Write-Host "Available commands:"
+    Get-ChildItem -Directory $commandsSrcDir -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  - $($_.Name)" }
 }

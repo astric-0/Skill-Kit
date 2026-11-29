@@ -62,6 +62,17 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `gh`
 - **Installed at**: `~/.gemini/config/skills/add-issue/` (global)
 
+### command-author
+- **Path**: `skills/command-author/`
+- **Description**: Authors reusable Windows terminal and `Win + R` commands in `C:\Commands\` as `.ps1` + `.cmd` pairs, reading chat context, asking clarifying questions, and structuring multi-step menu/CLI commands.
+- **Dependencies**: None
+- **Required Tools**: `powershell`
+- **Installed at**: `~/.gemini/config/skills/command-author/` (global)
+
+## Commands Registry
+
+_No commands archived yet._
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)
