@@ -68,6 +68,13 @@
       "description": "Initializes work on a project issue (Edge, Notes folder, VS Code, Git branch, Monthly log)",
       "addedDate": "2026-11-29",
       "requiredTools": ["powershell", "git", "gh"]
+    },
+    {
+      "name": "close-issue",
+      "path": "commands/close-issue",
+      "description": "Closes or pauses work on a project issue (Monthly log, local issue.md, Git branch, GitHub PR/issue)",
+      "addedDate": "2026-11-29",
+      "requiredTools": ["powershell", "git", "gh"]
     }
   ],
   "shared": {

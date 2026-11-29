@@ -78,6 +78,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `powershell`, `git`, `gh` (optional, for title lookup), `code` (optional, VS Code)
 - **Installed at**: `C:\Commands\`
 
+### close-issue
+- **Path**: `commands/close-issue/`
+- **Description**: Closes or pauses work on a project issue from terminal or `Win + R` (`.ps1` + `.cmd` pair).
+- **Steps**: `log`, `notes`, `git`, `github`
+- **Required Tools**: `powershell`, `git`, `gh` (optional, for PR/issue close)
+- **Installed at**: `C:\Commands\`
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)
