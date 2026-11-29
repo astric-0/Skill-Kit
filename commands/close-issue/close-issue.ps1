@@ -116,7 +116,7 @@ function Resolve-CloseContext {
     Write-Host "  [1] fixed"
     Write-Host "  [2] non-issue"
     Write-Host "  [3] paused"
-    $statusInput = Read-Host "Select status (1-3 or name, default: fixed)"
+    $statusInput = Read-Host "Select status (1-3 or custom, default: fixed)"
     $status = switch ($statusInput.Trim().ToLower()) {
         ""          { "fixed" }
         "1"         { "fixed" }
@@ -125,7 +125,7 @@ function Resolve-CloseContext {
         "non-issue" { "non-issue" }
         "3"         { "paused" }
         "paused"    { "paused" }
-        default     { throw "Invalid status '$statusInput'. Expected fixed, non-issue, or paused." }
+        default     { $statusInput.Trim().ToLower() }
     }
 
     $note = Read-Host "Closing note (optional, Enter to skip)"
@@ -264,7 +264,7 @@ $Steps = @(
             }
 
             $repo = $ctx.Project.GitHubUrl
-            if ($ctx.Status -eq "fixed") {
+            if ($ctx.Status -ne "non-issue") {
                 $branch = "issue-$($ctx.IssueId)"
                 $prsJson = gh pr list --repo $repo --head $branch --state all --json number,state,mergedAt,url 2>$null
                 if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($prsJson)) {
