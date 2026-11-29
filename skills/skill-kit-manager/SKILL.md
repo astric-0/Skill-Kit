@@ -41,7 +41,8 @@ C:\Code\Skill-Kit\
 ├── commands/
 │   └── <command-name>/
 │       ├── <command-name>.ps1   # Command logic
-│       └── <command-name>.cmd   # Win+R / CLI shim
+│       ├── <command-name>.cmd   # Win+R / CLI shim
+│       └── README.md            # Detailed docs (purpose, steps, usage, side effects)
 ├── shared/
 │   ├── scripts/           # Shared PowerShell/shell scripts
 │   ├── tools/             # Shared utilities
@@ -85,7 +86,7 @@ When you detect a new skill/tool/script, say:
 
 2. **Determine the target location:**
    - Full skills → `C:\Code\Skill-Kit\skills\<skill-name>\`
-   - User commands → `C:\Code\Skill-Kit\commands\<command-name>\` (containing `<command-name>.ps1` and `<command-name>.cmd`)
+   - User commands → `C:\Code\Skill-Kit\commands\<command-name>\` (containing `<command-name>.ps1`, `<command-name>.cmd`, and `README.md`)
    - Standalone scripts → `C:\Code\Skill-Kit\shared\scripts\`
    - Shared tools → `C:\Code\Skill-Kit\shared\tools\`
    - PowerShell functions/modules → `C:\Code\Skill-Kit\shared\functions\`
@@ -98,6 +99,12 @@ When you detect a new skill/tool/script, say:
    ├── resources/     (if any)
    └── examples/      (if any)
    ```
+   For user commands, also **generate or update `commands/<command-name>/README.md`** with:
+   - **Purpose:** Why the command exists and what workflow it automates.
+   - **Steps / Options:** Detailed breakdown of each step, flag, or opener.
+   - **Inputs & Launch Modes:** Interactive menu, `[Y/n]` mode, direct CLI args, and defaults.
+   - **Usage Examples:** Concrete `Win + R` and terminal examples.
+   - **Dependencies & Side Effects:** Required tools and files/branches/URLs touched.
 
 4. **Identify external tools and dependencies.** Inspect the skill's scripts and instructions. List every external CLI tool, command, or application the skill relies on. Examples:
    - CLI tools: `git`, `gh`, `node`, `npm`, `python`, `yt-dlp`, `ffmpeg`

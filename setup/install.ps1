@@ -60,7 +60,8 @@ function Install-UserCommand {
         Write-Host "  [SKIP] Command '$Name' not found at $src" -ForegroundColor Red
         return
     }
-    Copy-Item -Force (Join-Path $src "*") $CommandsDir
+    Copy-Item -Force (Join-Path $src "*.ps1") $CommandsDir -ErrorAction SilentlyContinue
+    Copy-Item -Force (Join-Path $src "*.cmd") $CommandsDir -ErrorAction SilentlyContinue
     Write-Host "  [OK]   Command: $Name -> $CommandsDir" -ForegroundColor Green
 }
 
