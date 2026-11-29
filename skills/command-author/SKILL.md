@@ -38,10 +38,11 @@ For multi-step workflow commands (e.g., `init-issue`), structure the `.ps1` usin
      2. Accept a CSV of step numbers or names (e.g., `1,2,3`, `edge,folder,notes`), `all`, or **empty (`Enter`)**:
         - `1,2,3` / `all` → prompt once upfront for required inputs, then execute all selected steps directly **without** asking `y/n` before each step.
         - **Empty (`Enter`)** → prompt once upfront for required inputs, then ask `[Y/n]` before each step (pressing `Enter` runs the step, `n` skips it).
-   - **Direct CLI mode** (e.g., `<command-name> 1,2,3` or `<command-name> edge,folder,notes`):
-     1. Parse the step selection directly from the first argument (and optional flags/positional args for inputs).
-     2. Prompt only for any missing required inputs.
-     3. Execute the selected steps directly without per-step `y/n`.
+   - **Direct CLI mode** (e.g., `<command-name> 1,2,3` or `<command-name> ytd-6 1,2`):
+     1. Parse the step selection directly from CLI arguments.
+     2. **Flexible argument order:** When a command takes a primary identifier (e.g., `<SHORT>-<ID>`), detect it in either position so both `<cmd> <id> <steps>` and `<cmd> <steps> <id>` work, and `<cmd> <id>` alone opens the step menu with `<id>` pre-filled.
+     3. Prompt only for any missing required inputs.
+     4. Execute the selected steps directly without per-step `y/n`.
 3. **Window Behavior:** Pause at the end (`Read-Host "Press Enter to close"`) when launched interactively or if any step errors, so `Win + R` output stays visible.
 
 ## Procedure
