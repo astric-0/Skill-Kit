@@ -9,7 +9,9 @@
 #>
 param(
     [Parameter(Position = 0)]
-    [string]$StepsArg
+    [string]$StepsArg,
+
+    [switch]$DryRun
 )
 
 $ErrorActionPreference = "Stop"
@@ -87,7 +89,11 @@ try {
         }
         Write-Host ""
         Write-Host "--> [$($step.Index)] $($step.Name): $($step.Label)" -ForegroundColor Yellow
-        & $step.Action $context
+        if ($DryRun) {
+            Write-Host "  [DRY-RUN] Would run '$($step.Name)'" -ForegroundColor DarkGray
+        } else {
+            & $step.Action $context
+        }
     }
 
     Write-Host ""

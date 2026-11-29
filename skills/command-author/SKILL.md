@@ -55,5 +55,15 @@ For multi-step workflow commands (e.g., `init-issue`), structure the `.ps1` usin
 3. **Write Files:**
    - Create `C:\Commands\<command-name>.ps1` and `C:\Commands\<command-name>.cmd` using the templates in `resources/`.
    - Ensure `C:\Commands` exists and is in User `PATH`.
-4. **Verify:** Run a quick syntax/help or dry-run check on `<command-name>.ps1` to confirm there are no parse errors.
-5. **Handoff to `skill-kit-manager`:** Trigger `skill-kit-manager` to run the Pre-Archive Audit and ask the user if they want to archive the new command into `C:\Code\Skill-Kit\commands\<command-name>\`.
+4. **Verify (End-to-End Sandbox Test — MANDATORY):**
+   Never stop at a syntax check alone. For every command created or modified:
+   - **Syntax check:** Run `[System.Management.Automation.Language.Parser]::ParseFile(...)` and confirm 0 parse errors.
+   - **Isolated E2E test:** Create a temporary sandbox folder in `$env:TEMP\cmd-test-<name>` (never touching real `C:\Notes`, `C:\Code`, `C:\Commands\init-issue\logs`, or launching real browsers/GUIs) and execute the command end-to-end via `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...` (and via `.cmd` shim) to verify:
+     1. Interactive menu + CSV step selection (`1,2` / step names)
+     2. `all` mode
+     3. Empty-input `[Y/n]` mode (both `y`/`Enter` and `n` skip)
+     4. Direct CLI mode (including flexible argument order if supported)
+     5. Error handling on invalid input / missing target
+     6. Expected sandbox file/log side effects
+   - **Cleanup:** Remove `$env:TEMP\cmd-test-<name>` after tests pass.
+5. **Handoff to `skill-kit-manager`:** Trigger `skill-kit-manager` to run the Pre-Archive Audit, generate `commands/<command-name>/README.md`, and sync to `C:\Code\Skill-Kit\`.
