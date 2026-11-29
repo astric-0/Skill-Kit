@@ -75,6 +75,13 @@
       "description": "Closes or pauses work on a project issue (Monthly log, local issue.md, Git branch, GitHub PR/issue)",
       "addedDate": "2026-11-29",
       "requiredTools": ["powershell", "git", "gh"]
+    },
+    {
+      "name": "notes",
+      "path": "commands/notes",
+      "description": "Opens issue notes, project notes, or issue logs in VS Code (vs), Explorer (ex), or PowerShell (ps)",
+      "addedDate": "2026-11-29",
+      "requiredTools": ["powershell"]
     }
   ],
   "shared": {

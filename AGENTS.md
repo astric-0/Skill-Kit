@@ -85,6 +85,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `powershell`, `git`, `gh` (optional, for PR/issue close)
 - **Installed at**: `C:\Commands\`
 
+### notes
+- **Path**: `commands/notes/`
+- **Description**: Opens issue notes, project notes, or issue logs in VS Code (`vs`, default), Explorer (`ex`), or PowerShell (`ps`).
+- **Steps**: Single-step launcher (`issues`, `project`/`notes`, `logs`, `root`, plus `<SHORT>-<ID>` / `<SHORT>` shorthand)
+- **Required Tools**: `powershell`, `code` (optional, VS Code), `wt` (optional, Windows Terminal)
+- **Installed at**: `C:\Commands\`
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)
