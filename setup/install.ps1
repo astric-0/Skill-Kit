@@ -72,6 +72,14 @@ if ($All) {
     $cmds = Get-ChildItem -Directory $commandsSrcDir -ErrorAction SilentlyContinue
     foreach ($cmd in $cmds) { Install-UserCommand -Name $cmd.Name }
 
+    $globalRulesSrc = Join-Path $PSScriptRoot "AGENTS.md"
+    if (Test-Path $globalRulesSrc) {
+        $rulesTarget = Join-Path (Split-Path -Parent $TargetDir) "AGENTS.md"
+        Ensure-Dir -Path (Split-Path -Parent $rulesTarget)
+        Copy-Item -Force $globalRulesSrc $rulesTarget
+        Write-Host "  [OK]   Global Rules -> $rulesTarget" -ForegroundColor Green
+    }
+
     Write-Host "`nInstalled $($skills.Count) skill(s) and $($cmds.Count) command(s)." -ForegroundColor Green
 } elseif ($SkillName -or $CommandName) {
     if ($SkillName) { Install-Skill -Name $SkillName }
