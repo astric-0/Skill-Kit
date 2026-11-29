@@ -82,6 +82,13 @@
       "description": "Opens issue notes, project notes, or issue logs in VS Code (vs), Explorer (ex), or PowerShell (ps)",
       "addedDate": "2026-11-29",
       "requiredTools": ["powershell"]
+    },
+    {
+      "name": "repo",
+      "path": "commands/repo",
+      "description": "Opens a project repository in VS Code (vs), Explorer (ex), PowerShell (ps), Git Bash (gb), or GitHub (gh/issues/pr)",
+      "addedDate": "2026-11-29",
+      "requiredTools": ["powershell", "git"]
     }
   ],
   "shared": {

@@ -92,6 +92,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `powershell`, `code` (optional, VS Code), `wt` (optional, Windows Terminal)
 - **Installed at**: `C:\Commands\`
 
+### repo
+- **Path**: `commands/repo/`
+- **Description**: Opens a project repository in VS Code (`vs`, default), Explorer (`ex`), PowerShell (`ps`), Git Bash (`gb`), or GitHub (`gh`, `issues`, `pr`).
+- **Steps**: Single-step launcher (resolves `meta.md` shortName or `C:\Code\<folder>`)
+- **Required Tools**: `powershell`, `git` (optional), `code` (optional, VS Code), `wt` (optional, Windows Terminal), `git-bash.exe` (optional, for `gb`)
+- **Installed at**: `C:\Commands\`
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)
