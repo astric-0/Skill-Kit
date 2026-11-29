@@ -5,17 +5,32 @@
     init-issue
     init-issue 1,2,3
     init-issue edge,folder,notes
+    init-issue ytd-6 1,2
+    init-issue ytd-6 folder,edge
     init-issue all YTD-6
 #>
 param(
     [Parameter(Position = 0)]
-    [string]$StepsArg,
+    [string]$Arg1,
 
     [Parameter(Position = 1)]
-    [string]$IssueRefArg
+    [string]$Arg2
 )
 
 $ErrorActionPreference = "Stop"
+$StepsArg = $null
+$IssueRefArg = $null
+
+if (-not [string]::IsNullOrWhiteSpace($Arg1)) {
+    if ($Arg1.Trim() -match '^[A-Za-z0-9_-]+-\d+$') {
+        $IssueRefArg = $Arg1.Trim()
+        $StepsArg = $Arg2
+    } else {
+        $StepsArg = $Arg1.Trim()
+        $IssueRefArg = $Arg2
+    }
+}
+
 $IsInteractive = [string]::IsNullOrWhiteSpace($StepsArg)
 $HasError = $false
 
