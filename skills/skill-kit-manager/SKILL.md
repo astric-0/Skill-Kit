@@ -4,9 +4,10 @@ description: >-
   Manages the user's Skill-Kit repository and workspace structure. This skill is
   activated whenever a new skill, tool, PowerShell script, or automation workflow
   is created in a conversation. It prompts the user to archive the new skill into
-  the Skill-Kit project at C:\Code\Skill-Kit\, updates the AGENTS.md index and
-  manifest.json, and maintains the workspace conventions. Also activated when the
-  user mentions Skill-Kit, workspace structure, notes, or project tracking.
+  the Skill-Kit project at C:\Code\Skill-Kit\, runs an automated + manual audit,
+  updates the AGENTS.md index and manifest.json, and maintains workspace
+  conventions. Also activated when the user mentions Skill-Kit, workspace
+  structure, notes, or project tracking.
 ---
 
 # Skill-Kit Manager
@@ -25,6 +26,7 @@ The user organizes work across two root directories:
 | `C:\Code\` | Source code for all projects |
 | `C:\Commands\` | User terminal & `Win + R` commands (`.ps1` + `.cmd` pairs, on User `PATH`) |
 | `C:\Code\Skill-Kit\` | **This repo** — portable skills, commands, tools, and scripts |
+| `~\.skill-kit\publish-rules.json` | Optional local audit rules (`allow`, `exclude`, `personal` — never published) |
 
 ## Skill-Kit Project Structure
 
@@ -67,31 +69,37 @@ C:\Code\Skill-Kit\
 When you detect a new skill/tool/script, say:
 
 > 🧰 **Skill-Kit:** I noticed we just created `<name>`. Want me to add it to the Skill-Kit project (`C:\Code\Skill-Kit\`)? This will:
-> - Copy it to `skills/<name>/` (or `shared/scripts/` for standalone scripts)
-> - Update `AGENTS.md` with its entry
+> - Audit it for secrets, personal paths, and over-coupling
+> - Copy it to `skills/<name>/` (or `commands/<name>/` / `shared/scripts/`)
+> - Update `AGENTS.md` with its entry and tool dependencies
 > - Update `setup/manifest.json`
 
 ### When User Says Yes — Procedure
 
 1. **Pre-Archive Audit (MANDATORY before copying or modifying anything):**
-   Inspect every file being added or updated for:
-   - **Personal information**: Usernames, emails, personal machine paths (e.g., `C:\Users\<name>\...` instead of `$HOME` / `~`), personal repo names, or private identifiers.
-   - **Credentials & secrets**: API keys, tokens, passwords, connection strings, `.env` values, or auth headers.
-   - **Over-coupling / too rigidly structured**: Hardcoded assumptions tied to a single project, specific tech stack, or narrow folder layout that would break portability on another project or machine.
+   Run the automated audit script first against the source folder/files:
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\config\skills\skill-kit-manager\scripts\audit.ps1" -Path "<source-path>"
+   ```
+   - `exit 2` (`SECRET` / `BLOCK`): **STOP immediately.** Secrets are never allowed—remove at the source and advise rotation.
+   - `exit 1` (`PERSONAL`, `EMAIL`, `INFRA`, `PATH`, `BINARY`): Present findings **grouped** (`value · where · count · recommendation`) and discuss with the user. Record persistent `allow` / `exclude` / `personal` decisions in `~\.skill-kit\publish-rules.json` so they are asked once, not every sync.
+   - **Manual review too:** Regexes are a safety net, not a substitute. Also read new/changed files for over-coupling, client/colleague names, or single-project assumptions.
+   - **`local.md` Overlay Convention:** Environment-specific inventories (DB servers, private URLs, account lists) belong in a git-ignored `local.md` inside the live skill folder, never in `SKILL.md`.
 
-   **If ANY of these are found:**
-   - **STOP** before making any changes to `Skill-Kit`.
-   - **Alert the user** with the exact findings (file, line/section, and why it's flagged).
-   - **Discuss with the user** how they want to handle it (e.g., parameterize it, use `$HOME`, replace with placeholders, or keep it as-is) and wait for their confirmation before proceeding.
+2. **Built-in Copy Exclusions (Never Archive):**
+   When copying from live folders into `C:\Code\Skill-Kit\`, exclude:
+   - Rollback/temp/backup files: `*-temp.*`, `*.bak`, `*.orig`, `*.tmp`, `*.kit-bak-*`
+   - Local overlays & secrets: `local.md`, `*.local.*`, `.env`, `.env.*`, `mcp*.json`, `*.key`, `*.pem`, `*.pfx`, `*.pat`, `*.token`
+   - Generated/cache/binary noise: `.venv/`, `venv/`, `__pycache__/`, `node_modules/`, `*.pyc`, `*.lnk`, `*.log`, `*.db`, `*.db-*`
 
-2. **Determine the target location:**
+3. **Determine the target location:**
    - Full skills → `C:\Code\Skill-Kit\skills\<skill-name>\`
    - User commands → `C:\Code\Skill-Kit\commands\<command-name>\` (containing `<command-name>.ps1`, `<command-name>.cmd`, and `README.md`)
    - Standalone scripts → `C:\Code\Skill-Kit\shared\scripts\`
    - Shared tools → `C:\Code\Skill-Kit\shared\tools\`
    - PowerShell functions/modules → `C:\Code\Skill-Kit\shared\functions\`
 
-3. **Copy all related files** to the target location, preserving the standard structure:
+4. **Copy all related files** (respecting exclusions) to the target location, preserving the standard structure:
    ```
    skills/<skill-name>/
    ├── SKILL.md
@@ -106,12 +114,9 @@ When you detect a new skill/tool/script, say:
    - **Usage Examples:** Concrete `Win + R` and terminal examples.
    - **Dependencies & Side Effects:** Required tools and files/branches/URLs touched.
 
-4. **Identify external tools and dependencies.** Inspect the skill's scripts and instructions. List every external CLI tool, command, or application the skill relies on. Examples:
-   - CLI tools: `git`, `gh`, `node`, `npm`, `python`, `yt-dlp`, `ffmpeg`
-   - PowerShell modules: `PSReadLine`, `Az`, etc.
-   - System features: specific Windows features, services, etc.
+5. **Identify external tools and dependencies.** Inspect the skill's scripts and instructions. List every external CLI tool, command, or application the skill relies on (e.g., `git`, `gh`, `node`, `npm`, `python`, `yt-dlp`, `ffmpeg`, PowerShell modules).
 
-5. **Update `C:\Code\Skill-Kit\AGENTS.md`**:
+6. **Update `C:\Code\Skill-Kit\AGENTS.md`**:
    - For skills, add an entry under `## Skills Registry`:
      ```markdown
      ### <skill-name>
@@ -131,7 +136,7 @@ When you detect a new skill/tool/script, say:
      ```
    Also update the `## External Tool Dependencies` section with any new tools.
 
-6. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add the skill to the `skills` array or the command to the `commands` array:
+7. **Update `C:\Code\Skill-Kit\setup\manifest.json`** — Add or update the entry in `skills` or `commands`:
    ```json
    {
      "name": "<skill-or-command-name>",
@@ -142,29 +147,26 @@ When you detect a new skill/tool/script, say:
    }
    ```
 
-7. **Verify** the files were copied correctly by listing the target directory.
+8. **Verify & Final Repo Audit:**
+   - List the target directory to confirm copied files.
+   - Run `audit.ps1 -Path "C:\Code\Skill-Kit"` to verify the repo is clean before committing.
+   - Never delete removed (`GONE`) files from `Skill-Kit` automatically—print the `git rm` command for the user.
 
-8. **Git commit & push** the changes in the Skill-Kit repo:
-   ```powershell
-   Set-Location "C:\Code\Skill-Kit"
-   git add -A
-   git commit -m "Add skill: <skill-name>"
-   git push
-   ```
-   - For commands use: `git commit -m "Add command: <command-name>"`
-   - For shared scripts/tools use: `git commit -m "Add shared script: <name>"`
-   - For updates to existing skills use: `git commit -m "Update skill: <skill-name> — <what changed>"`
-   - Always commit and push after any change to the Skill-Kit repo (adds, updates, removals), provided a remote is configured.
+9. **Git Commit & Push (Explicit Gates):**
+   - Show `git -C "C:\Code\Skill-Kit" --no-pager status --short` and `git -C "C:\Code\Skill-Kit" --no-pager diff --stat`.
+   - **Ask before committing.** Commit messages: `Add skill: <name>`, `Add command: <name>`, `Add shared script: <name>`, or `Update skill: <name> - <what changed>`.
+   - **Ask again before `git -C "C:\Code\Skill-Kit" push`.** Never force-push.
 
-9. **Report the Sync Explicitly (MANDATORY):**
-   After every sync to `Skill-Kit`, ALWAYS include a dedicated **Skill-Kit Sync Report** section in your response (never omit it or bury it in a generic summary):
-   ```markdown
-   ### 🧰 Skill-Kit Sync Report
-   - **Copied:** `<source>` → `C:\Code\Skill-Kit\<target>` (list files)
-   - **Updated:** `AGENTS.md`, `setup/manifest.json` (or "None")
-   - **Commit:** `<commit-hash>` — `<commit message>`
-   - **Push:** `origin/<branch>` (success / skipped — no remote)
-   ```
+10. **Report the Sync Explicitly (MANDATORY):**
+    After every sync to `Skill-Kit`, ALWAYS include a dedicated **Skill-Kit Sync Report** section in your response (never omit it or bury it in a generic summary):
+    ```markdown
+    ### 🧰 Skill-Kit Sync Report
+    - **Copied:** `<source>` → `C:\Code\Skill-Kit\<target>` (list files)
+    - **Updated:** `AGENTS.md`, `setup/manifest.json` (or "None")
+    - **Audit:** clean / allowed findings
+    - **Commit:** `<commit-hash>` — `<commit message>`
+    - **Push:** `origin/<branch>` (success / skipped — user declined or no remote)
+    ```
 
 ## Tool Dependency Tracking
 

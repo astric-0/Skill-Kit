@@ -22,9 +22,9 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### skill-kit-manager
 - **Path**: `skills/skill-kit-manager/`
-- **Description**: Watches for new skills, tools, and scripts created in conversations and prompts the user to archive them into the Skill-Kit project. Handles copying files, updating this index, updating manifest.json, and git committing locally.
+- **Description**: Watches for new skills, tools, and scripts created in conversations and prompts the user to archive them into the Skill-Kit project. Runs automated + manual audits (`scripts/audit.ps1`), enforces exclusions, updates this index and `manifest.json`, and manages git commit/push gates.
 - **Dependencies**: None
-- **Required Tools**: `git`
+- **Required Tools**: `git`, `powershell`
 - **Installed at**: `~/.gemini/config/skills/skill-kit-manager/` (global)
 
 ### fetch-issue
@@ -50,8 +50,8 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### skill-author
 - **Path**: `skills/skill-author/`
-- **Description**: Authors new Antigravity skills from scratch, from the current conversation's solved steps, or retrospectively from a past conversation or issue session.
-- **Dependencies**: None
+- **Description**: Authors or updates reusable Antigravity skills with a 3-gate harvest filter and overlap check, from scratch, from the current conversation, or retrospectively from past sessions.
+- **Dependencies**: `skill-kit-manager`
 - **Required Tools**: None
 - **Installed at**: `~/.gemini/config/skills/skill-author/` (global)
 
@@ -78,8 +78,8 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### close-issue
 - **Path**: `skills/close-issue/`
-- **Description**: Closes or wraps up a project issue session: verifies the local issue branch, checks repository standards and PR templates, generates `pr-description.md` in the issue folder, and updates the `issue.md` session log.
-- **Dependencies**: None
+- **Description**: Closes or wraps up a project issue session: verifies the local issue branch, checks repository standards and PR templates, promotes reusable KB findings via `compass`, generates `pr-description.md` in the issue folder, and updates the `issue.md` session log.
+- **Dependencies**: `compass`
 - **Required Tools**: `git`
 - **Installed at**: `~/.gemini/config/skills/close-issue/` (global)
 
@@ -89,6 +89,20 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Dependencies**: `close-issue`
 - **Required Tools**: `git`, `gh`
 - **Installed at**: `~/.gemini/config/skills/post-pr/` (global)
+
+### compass
+- **Path**: `skills/compass/`
+- **Description**: Consults and grows the investigation knowledge base at `C:\Notes\kb\` (`global/` + `<SHORT>/` per-project folders in one git repo). Orients at issue start, captures reusable findings into `_inbox/<ISSUE>.md`, promotes/curates patterns, and backfills from solved issues.
+- **Dependencies**: None
+- **Required Tools**: `git`
+- **Installed at**: `~/.gemini/config/skills/compass/` (global)
+
+### prof
+- **Path**: `skills/prof/`
+- **Description**: Teaches software development, philosophy, and technical concepts with core mental models, diagrams, quick uses, gotchas, a gentle correction corner, Socratic questions, lesson notes (`C:\Notes\lessons\`), interactive quizzes, and hands-on labs. Includes `[prof-app]` companion protocol (`app-protocol.md`).
+- **Dependencies**: None
+- **Required Tools**: `powershell` (optional, read-only fact verification)
+- **Installed at**: `~/.gemini/config/skills/prof/` (global)
 
 ## Commands Registry
 
@@ -137,9 +151,10 @@ All external tools required across all skills. Use this as a sanity check on a n
 
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
-| `git` | skill-kit-manager, init-project, release, close-issue, post-pr | `winget install Git.Git` | Version control — used for local commits, tags, and project init |
+| `git` | skill-kit-manager, init-project, release, close-issue, post-pr, compass | `winget install Git.Git` | Version control — used for local commits, tags, KB repo, and project init |
 | `gh` | fetch-issue, init-issue, init-project, add-issue, release, post-pr | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, PRs, and releases |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
+| `powershell` | command-author, skill-kit-manager, prof, commands | _Built into Windows 10+_ | Runs command scripts, Skill-Kit audit, and read-only checks |
 
 ## Setup
 

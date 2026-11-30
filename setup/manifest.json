@@ -6,10 +6,10 @@
     {
       "name": "skill-kit-manager",
       "path": "skills/skill-kit-manager",
-      "description": "Watches for new skills/tools/scripts and prompts to archive them into the Skill-Kit project. Handles copying, indexing, and git commits.",
+      "description": "Watches for new skills/tools/scripts, runs automated audit.ps1 checks, copies to Skill-Kit, and updates AGENTS.md and manifest.json.",
       "addedDate": "2026-11-28",
       "global": true,
-      "requiredTools": ["git"]
+      "requiredTools": ["git", "powershell"]
     },
     {
       "name": "fetch-issue",
@@ -71,10 +71,11 @@
     {
       "name": "close-issue",
       "path": "skills/close-issue",
-      "description": "Verifies local issue branch, checks repo standards/PR templates, generates pr-description.md in the issue folder, and updates issue.md session log",
+      "description": "Verifies local issue branch, checks repo standards/PR templates, promotes KB findings via compass, generates pr-description.md, and updates issue.md session log",
       "addedDate": "2026-11-30",
       "global": true,
-      "requiredTools": ["git"]
+      "requiredTools": ["git"],
+      "dependencies": ["compass"]
     },
     {
       "name": "post-pr",
@@ -84,6 +85,22 @@
       "global": true,
       "requiredTools": ["git", "gh"],
       "dependencies": ["close-issue"]
+    },
+    {
+      "name": "compass",
+      "path": "skills/compass",
+      "description": "Consults and grows the investigation KB at C:\\Notes\\kb\\ (global/ + <SHORT>/), capturing findings into _inbox and curating reusable patterns",
+      "addedDate": "2026-11-30",
+      "global": true,
+      "requiredTools": ["git"]
+    },
+    {
+      "name": "prof",
+      "path": "skills/prof",
+      "description": "Teaches software development, philosophy, and technical concepts with diagrams, gotchas, correction corner, lesson notes, quizzes, labs, and [prof-app] protocol",
+      "addedDate": "2026-11-30",
+      "global": true,
+      "requiredTools": ["powershell"]
     }
   ],
   "commands": [

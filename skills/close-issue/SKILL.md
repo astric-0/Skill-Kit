@@ -52,7 +52,11 @@ Create `<issue-folder>/pr-description.md` using the repo's PR template (if found
 
 If `<issue-folder>/issue.md` contains a `## Sessions` table with an `_In progress_` entry for the current session, replace `_In progress_` with a concise one-line summary of what was accomplished.
 
-### 6. Verification & Handoff
+### 6. Promote KB Candidates (`compass`, if any)
+
+If `C:\Notes\kb\<SHORT>\_inbox\<SHORT>-<ID>.md` or `C:\Notes\kb\global\_inbox\<SHORT>-<ID>.md` exists with `pending` items, invoke the `compass` skill's **promote** mode to review and promote approved findings.
+
+### 7. Verification & Handoff
 
 1. Verify `<issue-folder>/pr-description.md` exists and is non-empty.
 2. Report to the user:
