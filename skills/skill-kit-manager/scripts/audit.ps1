@@ -30,7 +30,7 @@ $PublicHosts = @(
     'semver.org','keepachangelog.com','git-scm.com','chezmoi.io','gitleaks.io','cdn.jsdelivr.net','unpkg.com','cdnjs.cloudflare.com'
 )
 $TicketStop = @('UTF','SHA','ISO','RFC','PEP','AES','RSA','TLS','SSL','HTTP','HTTPS','ES','CP','IEC','MD','UTC','GMT','KB','MB','GB','X','WIN','NET','PS','TCP','UDP')
-$TextExt = @('.md','.txt','.ps1','.psm1','.psd1','.cmd','.bat','.py','.json','.yml','.yaml','.xml','.config','.sql','.html','.htm','.css','.js','.ts','.ini','.toml','.csv','')
+$TextExt = @('.md','.txt','.ps1','.psm1','.psd1','.cmd','.bat','.py','.json','.yml','.yaml','.xml','.config','.sql','.html','.htm','.css','.js','.ts','.ini','.toml','.csv','.gitignore','.gitkeep','.gitattributes','.editorconfig','')
 
 $Checks = @(
     @{ Cat = 'SECRET'; Sev = 3; Rx = 'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}' }
@@ -66,23 +66,34 @@ function Allowed([string]$cat, [string]$value, [string]$rel) {
 }
 
 $findings = New-Object System.Collections.ArrayList
-$files = Get-ChildItem -LiteralPath $Path -Recurse -File -Force | Where-Object {
-    $_.FullName -notmatch '\\\.git\\' -and $_.Name -notin '.stage-report.json','.audit.json'
+$item = Get-Item -LiteralPath $Path
+if ($item.PSIsContainer) {
+    $files = Get-ChildItem -LiteralPath $Path -Recurse -File -Force | Where-Object {
+        $_.FullName -notmatch '\\\.git\\' -and $_.Name -notin '.stage-report.json','.audit.json'
+    }
+} else {
+    $files = @($item)
 }
 foreach ($f in $files) {
-    $rel = $f.FullName.Substring($Path.Length + 1) -replace '\\','/'
+    $rel = if ($item.PSIsContainer) { $f.FullName.Substring($Path.Length + 1) -replace '\\','/' } else { $f.Name }
     $ext = $f.Extension.ToLower()
     if ($TextExt -notcontains $ext) {
-        [void]$findings.Add([pscustomobject]@{ Cat='BINARY'; Sev=2; Value=$f.Name; File=$rel; Line=0; Text='non-text file - check it should be shared' })
+        if (-not (Allowed 'BINARY' $f.Name $rel)) {
+            [void]$findings.Add([pscustomobject]@{ Cat='BINARY'; Sev=2; Value=$f.Name; File=$rel; Line=0; Text='non-text file - check it should be shared' })
+        }
         continue
     }
     if ($f.Name -match '\.min\.(js|css)$') {
-        [void]$findings.Add([pscustomobject]@{ Cat='VENDOR'; Sev=0; Value=$f.Name; File=$rel; Line=0; Text='third-party file - check licence, or fetch on install' })
+        if (-not (Allowed 'VENDOR' $f.Name $rel)) {
+            [void]$findings.Add([pscustomobject]@{ Cat='VENDOR'; Sev=0; Value=$f.Name; File=$rel; Line=0; Text='third-party file - check licence, or fetch on install' })
+        }
         continue
     }
     $raw = [IO.File]::ReadAllText($f.FullName)
     if ($raw.IndexOf([char]0) -ge 0) {
-        [void]$findings.Add([pscustomobject]@{ Cat='BINARY'; Sev=2; Value=$f.Name; File=$rel; Line=0; Text='binary content' })
+        if (-not (Allowed 'BINARY' $f.Name $rel)) {
+            [void]$findings.Add([pscustomobject]@{ Cat='BINARY'; Sev=2; Value=$f.Name; File=$rel; Line=0; Text='binary content' })
+        }
         continue
     }
     $lines = $raw -split "`r?`n"
@@ -139,7 +150,8 @@ $grouped = $findings | Group-Object Cat, Value | ForEach-Object {
     }
 } | Sort-Object @{ e = 'SevN'; Descending = $true }, Cat, @{ e = 'Hits'; Descending = $true }
 
-$out = if (Test-Path (Join-Path $Path '.git')) { Join-Path $env:TEMP 'skill-kit-audit.json' } else { Join-Path $Path '.audit.json' }
+$safeName = ($item.Name -replace '[^A-Za-z0-9._-]', '_')
+$out = Join-Path $env:TEMP ("skill-kit-audit-$safeName.json")
 (@{ path = $Path; personalChecked = $personal.Count; findings = @($findings) } | ConvertTo-Json -Depth 4) | Set-Content $out -Encoding UTF8
 
 Write-Host "Audit of $Path - $($files.Count) files, $($findings.Count) hits, $(@($grouped).Count) distinct ($($personal.Count) personal values checked)"

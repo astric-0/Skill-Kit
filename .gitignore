@@ -1,0 +1,21 @@
+# Local audit & stage reports
+.audit.json
+*.audit.json
+.stage-report.json
+
+# Private environment overlays & secrets
+local.md
+*.local.*
+.env
+.env.*
+mcp*.json
+
+# Rollback / temp / cache files
+*-temp.*
+*.bak
+*.orig
+*.tmp
+*.kit-bak-*
+*.log
+*.db
+*.db-*
