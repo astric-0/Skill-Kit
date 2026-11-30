@@ -134,6 +134,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `powershell`, `git` (optional), `code` (optional, VS Code), `wt` (optional, Windows Terminal), `git-bash.exe` (optional, for `gb`)
 - **Installed at**: `C:\Commands\`
 
+### prof
+- **Path**: `commands/prof/`
+- **Description**: Launches or focuses the Prof desktop AI tutor app and opens its lessons, `INDEX.md`, `profs.json`, `settings.json`, or repository, plus an interactive `prof options` menu and `prof build`.
+- **Steps**: Single-step launcher + `options` menu (`launch`, `lessons`, `index`, `profs`, `settings`, `code`, `build`, `help`)
+- **Required Tools**: `powershell`, `code` (optional, VS Code), `wt` (optional, Windows Terminal), `npm` & `wails` (optional, for `prof build`)
+- **Installed at**: `C:\Commands\`
+
 ## Shared Resources
 
 ### Scripts (`shared/scripts/`)

@@ -131,6 +131,13 @@
       "description": "Opens a project repository in VS Code (vs), Explorer (ex), PowerShell (ps), Git Bash (gb), or GitHub (gh/issues/pr)",
       "addedDate": "2026-11-29",
       "requiredTools": ["powershell", "git"]
+    },
+    {
+      "name": "prof",
+      "path": "commands/prof",
+      "description": "Launches/focuses Prof desktop app and opens lessons, INDEX.md, profs.json, settings.json, or repo with interactive prof options menu",
+      "addedDate": "2026-11-30",
+      "requiredTools": ["powershell"]
     }
   ],
   "shared": {
