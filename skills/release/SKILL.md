@@ -14,7 +14,8 @@ Repo-independent release workflow: auto-detects project tooling and CI release w
 
 1. Verify `git` and `gh` (`gh auth status`) are installed and authenticated.
 2. Check git state:
-   - Working tree must be clean (`git status --porcelain`). If dirty, stop and ask how to proceed.
+   - If the folder is **not yet a git repository** (initial release, e.g. `v0.1.0`), scan for leaked emails/local paths in manifests (`wails.json`, `go.mod`, `package.json`) and verify git `user.email` (prefer GitHub noreply for public repos) before initializing/pushing.
+   - Otherwise, working tree must be clean (`git status --porcelain`). If dirty, stop and ask how to proceed.
    - Fetch remote (`git fetch --tags`) and verify the current branch is up to date with its upstream.
 3. Run the repo's test suite if a standard test command is detected (e.g., `go test ./...`, `npm test`, `pytest`, `cargo test`), or ask if tests should be skipped.
 
@@ -26,7 +27,7 @@ Check for an optional `.release.json` in the repo root (supports `mode`, `buildC
 2. **Release mode:**
    - **CI-managed:** Check `.github/workflows/` for a workflow triggered on version tags (e.g., `tags: ['v*']`). If found, default to tagging and pushing so CI builds and uploads artifacts.
    - **Local build + upload:** Otherwise, detect build tooling from repo root:
-     - `wails.json` → `wails build` (artifacts under `build/bin/`)
+     - `wails.json` → `npm.cmd run build` (in `frontend/`) then `wails build -s` (artifacts under `build/bin/`)
      - `go.mod` → `go build`
      - `package.json` → `pnpm build` / `npm run build`
      - `pyproject.toml` → `python -m build` (artifacts under `dist/`)

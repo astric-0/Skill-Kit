@@ -64,11 +64,14 @@ created: <YYYY-MM-DD>
 
 ### 4. Initialize Git / GitHub (if requested)
 
+- If creating a **public** GitHub repo:
+  - Check `git config user.email` — if personal and unwanted publicly, set local repo `user.email` to the account's `<id>+<login>@users.noreply.github.com` before the first commit.
+  - Seed `.gitignore`, `README.md`, and `AGENTS.md` (with build/test commands) before the initial push.
 - If creating a GitHub repo:
   ```powershell
   gh repo create <repo-name> --<public|private> --description "<description>" --clone=false
   ```
-- Initialize local git in `C:\Code\<code-folder-name>\` if requested (`git init` and add remote).
+- Initialize local git in `C:\Code\<code-folder-name>\` if requested (`git init -b main` and add remote).
 
 ### 5. Report
 

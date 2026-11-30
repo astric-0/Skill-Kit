@@ -47,12 +47,12 @@ For multi-step workflow commands (e.g., `init-issue`), structure the `.ps1` usin
 | 8 | **Lazy & confirmed** | Resolve expensive or guessed values only when a block needs them, cache in `$ctx`, and show guesses for confirmation (`Enter = accept, or type another`). |
 | 9 | **Idempotent writes** | Re-running a block must not duplicate data (e.g., log or markdown table rows). |
 | 10 | **Never destructive** | Never delete, force-push, or `reset --hard`. Print destructive/cleanup commands for the user to run themselves. |
-| 11 | **Readable run** | Print a banner, `[i/n] block - description` per step, colored status (`Green` ok, `DarkGray` skip, `Red` error), and pause on interactive runs or errors so `Win + R` output stays visible. |
+| 11 | **Readable run** | Print a banner, `[i/n] block - description` per step, colored status (`Green` ok, `DarkGray` skip, `Red` error), and pause only on interactive menus/errors so silent `Win + R` no-arg launches close cleanly while interactive output stays visible. |
 
 ## PowerShell 5.1 Gotchas
 
 - **ASCII-only `.ps1` / `.psm1`:** Windows PowerShell 5.1 reads BOM-less UTF-8 files as ANSI, so `—` becomes `â€”` in generated files. Use `-` in scripts.
-- **`@($null).Count` is `1`:** Use a bare `return` for "nothing" and wrap callers as `@(Func)`.
+- **`@($null).Count` & nested arrays:** Use a bare `return` for "nothing", return flat arrays (`return $out`, never `return ,$out`) when callers wrap with `@(Func)`, and always wrap callers as `@(Func)`.
 - **`-File` vs `-Command`:** `-Command` splits `a,b` into an array, while `-File` passes it raw. The `.cmd` shim uses `-File`, so always test with `-File`.
 - **Match whole cells:** In markdown tables, split rows on `|` and compare cells (`-match $Id` false-matches `NOW-99` inside `NOW-9979`).
 - **Preserve file encoding/newlines:** When editing existing files, preserve their BOM/encoding and newline style, and trim trailing blank lines before appending table rows.

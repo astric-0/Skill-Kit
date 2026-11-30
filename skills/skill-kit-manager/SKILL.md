@@ -82,7 +82,8 @@ When you detect a new skill/tool/script, say:
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\config\skills\skill-kit-manager\scripts\audit.ps1" -Path "<source-path>"
    ```
    - `exit 2` (`SECRET` / `BLOCK`): **STOP immediately.** Secrets are never allowed—remove at the source and advise rotation.
-   - `exit 1` (`PERSONAL`, `EMAIL`, `INFRA`, `PATH`, `BINARY`): Present findings **grouped** (`value · where · count · recommendation`) and discuss with the user. Record persistent `allow` / `exclude` / `personal` decisions in `~\.skill-kit\publish-rules.json` so they are asked once, not every sync.
+   - `exit 1` (`PERSONAL`, `EMAIL`, `INFRA`, `PATH`, `BINARY`): Present findings **grouped** (`value · where · count · recommendation`) and discuss with the user. Record persistent decisions in `~\.skill-kit\publish-rules.json` using `{ "allow": [{ "category": "...", "value": "...", "file": "..." }], "personal": [...] }` so they are asked once, not every sync.
+   - Audit reports write to `$env:TEMP\skill-kit-audit-*.json` (never inside repo subfolders), and `Skill-Kit\.gitignore` should exclude `*.audit.json`, `local.md`, `*.local.*`, and `*-temp.*`.
    - **Manual review too:** Regexes are a safety net, not a substitute. Also read new/changed files for over-coupling, client/colleague names, or single-project assumptions.
    - **`local.md` Overlay Convention:** Environment-specific inventories (DB servers, private URLs, account lists) belong in a git-ignored `local.md` inside the live skill folder, never in `SKILL.md`.
 

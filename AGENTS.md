@@ -104,6 +104,20 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `powershell` (optional, read-only fact verification)
 - **Installed at**: `~/.gemini/config/skills/prof/` (global)
 
+### app-architect
+- **Path**: `skills/app-architect/`
+- **Description**: Purpose-first product design, UX ergonomics, feature interrogation, and system architecture for desktop, web, and CLI apps, with Go + Wails + Win32 blueprints (`references/wails-win32.md`) distilled from `ytd` and `prof`.
+- **Dependencies**: None
+- **Required Tools**: `go`, `node`, `npm`, `wails` (optional, when using Wails blueprint)
+- **Installed at**: `~/.gemini/config/skills/app-architect/` (global)
+
+### repo-publish
+- **Path**: `skills/repo-publish/`
+- **Description**: Prepares local repos for public GitHub publishing and cross-agent reuse: scans manifests/paths, configures GitHub `noreply` author email, scaffolds `README.md`, `AGENTS.md`, `SPEC.md`, `.gitignore`, and portable skills, then creates and pushes via `gh`.
+- **Dependencies**: `release`, `skill-kit-manager` (optional audit)
+- **Required Tools**: `git`, `gh`
+- **Installed at**: `~/.gemini/config/skills/repo-publish/` (global)
+
 ## Commands Registry
 
 ### init-issue
@@ -158,10 +172,13 @@ All external tools required across all skills. Use this as a sanity check on a n
 
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
-| `git` | skill-kit-manager, init-project, release, close-issue, post-pr, compass | `winget install Git.Git` | Version control — used for local commits, tags, KB repo, and project init |
-| `gh` | fetch-issue, init-issue, init-project, add-issue, release, post-pr | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, PRs, and releases |
+| `git` | skill-kit-manager, init-project, release, close-issue, post-pr, compass, repo-publish | `winget install Git.Git` | Version control — used for local commits, tags, KB repo, and project init |
+| `gh` | fetch-issue, init-issue, init-project, add-issue, release, post-pr, repo-publish | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, PRs, and releases |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 | `powershell` | command-author, skill-kit-manager, prof, commands | _Built into Windows 10+_ | Runs command scripts, Skill-Kit audit, and read-only checks |
+| `go` | app-architect (Wails blueprint) | `winget install GoLang.Go` | Go toolchain (`1.22+`) for Wails desktop apps |
+| `node` / `npm` | app-architect (Wails blueprint), prof command (`build`) | `winget install OpenJS.NodeJS.LTS` | Frontend bundling (`npm.cmd run build` on Windows) |
+| `wails` | app-architect (Wails blueprint), prof command (`build`) | `go install github.com/wailsapp/wails/v2/cmd/wails@latest` | Wails v2 CLI for desktop binaries |
 
 ## Setup
 

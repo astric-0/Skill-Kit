@@ -5,14 +5,20 @@ description: >-
   conversation's solved steps, or retrospectively from a past conversation or
   issue session. Checks overlap with existing skills, writes a clean SKILL.md
   in the resolved skills directory, verifies frontmatter, and hands off to
-  skill-kit-manager. Use when the user asks to create a skill, update a skill,
-  turn a fix/workflow into a skill, or extract a reusable skill from a previous
-  chat or issue.
+  skill-kit-manager. Use when the user asks to create a skill, update a skill, turn a fix/workflow into a skill, extract a reusable skill from a previous chat or issue, or when a verified multi-step workflow/fix clearly passes all 3 harvest gates mid-session.
 ---
 
 # skill-author
 
 Turn what worked into a reusable Agent Skill (`SKILL.md` standard) — in the right place, with the right shape, without bloat or overlap.
+
+## Passive-Active Watcher (Cross-Session & Mid-Session)
+
+Actively notice repeatable workflows or skill gaps while working, **without turning noisy**:
+
+1. **Silent Until Signal:** Never interrupt mid-debugging. Only surface a 1–2 line `skill-author:` nudge *after* a non-trivial fix or workflow is verified complete — at most **1 nudge per turn**.
+2. **Skill vs. KB (`compass`) Boundary:** Single facts/gotchas (e.g., one CLI flag quirk) go to `compass` (`_inbox`), **not** a new skill. Nudge with `skill-author` only for repeatable multi-step workflows or clear gaps in an existing skill (all 3 harvest gates must pass).
+3. **Cross-Session Evidence:** Before suggesting a new skill or update, check existing footprints (`C:\Notes\kb\`, recent `C:\Notes\Projects\*\Issues\*\issue.md` logs, or active CLI session history if available) so suggestions cite real recurrence rather than guessing.
 
 ## Modes
 
