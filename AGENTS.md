@@ -150,8 +150,8 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### prof
 - **Path**: `commands/prof/`
-- **Description**: Launches or focuses the Prof desktop AI tutor app and opens its lessons, `INDEX.md`, `profs.json`, `settings.json`, or repository, plus an interactive `prof options` menu and `prof build`.
-- **Steps**: Single-step launcher + `options` menu (`launch`, `lessons`, `index`, `profs`, `settings`, `code`, `build`, `help`)
+- **Description**: Launches or focuses the Prof desktop AI tutor app and opens its lessons, `INDEX.md`, `profs.json`, `settings.json`, daily logs, or repository, plus an interactive `prof options` menu and `prof build`.
+- **Steps**: Single-step launcher + `options` menu (`launch`, `lessons`, `index`, `profs`, `settings`, `logs`, `code`, `build`, `help`)
 - **Required Tools**: `powershell`, `code` (optional, VS Code), `wt` (optional, Windows Terminal), `npm` & `wails` (optional, for `prof build`)
 - **Installed at**: `C:\Commands\`
 

@@ -15,11 +15,12 @@ Lets you launch or focus `prof.exe` instantly from `Win + R`, inspect all subcom
 - **`index`:** Opens `INDEX.md` inside the lessons folder.
 - **`profs`:** Opens `~/.prof-app/profs.json` (customize `Dev`, `Phil`, or add personas).
 - **`settings`:** Opens `~/.prof-app/settings.json` (theme, Ghost Mode, model, reply length).
+- **`logs [op]`:** Opens `%LOCALAPPDATA%\prof\logs` (daily diagnostic logs).
 - **`code [op]`:** Opens `C:\Code\prof\`.
 - **`build`:** Runs `npm run build` in `frontend/` followed by `wails build -s` to rebuild `prof.exe`.
 - **`help`:** Displays full usage, actions, and resolved paths.
 
-### Openers (`lessons`, `code`, `index`, `profs`, `settings`; default: `vs`)
+### Openers (`lessons`, `logs`, `code`, `index`, `profs`, `settings`; default: `vs`)
 - `vs` - Opens target in VS Code (`code`).
 - `ex` - Opens target in Windows Explorer (`explorer.exe`).
 - `ps` - Opens target directory in Windows Terminal (`wt -d`), falling back to `powershell.exe`.
@@ -30,7 +31,7 @@ Lets you launch or focus `prof.exe` instantly from `Win + R`, inspect all subcom
 ## Launch Modes
 
 - **Quick Launch (`prof`):** Immediately focuses or starts `prof.exe` and closes silently.
-- **Interactive Menu (`prof options`):** Displays `[1]–[8]` plus `[Q] Quit`, re-prompts on invalid choices, and pauses before exit when inspecting `help`/`dry`/`build` from `Win + R`.
+- **Interactive Menu (`prof options`):** Displays `[1]–[9]` plus `[Q] Quit`, re-prompts on invalid choices, and pauses before exit when inspecting `help`/`dry`/`build` from `Win + R`.
 - **Direct CLI:** Pass an action, optional opener, and optional `dry` in any order.
 
 ## Usage Examples
@@ -43,6 +44,7 @@ prof lessons ex
 prof index
 prof profs
 prof settings
+prof logs
 prof code ps
 prof build
 prof dry

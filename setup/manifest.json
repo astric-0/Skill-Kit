@@ -151,7 +151,7 @@
     {
       "name": "prof",
       "path": "commands/prof",
-      "description": "Launches/focuses Prof desktop app and opens lessons, INDEX.md, profs.json, settings.json, or repo with interactive prof options menu",
+      "description": "Launches/focuses Prof desktop app and opens lessons, INDEX.md, profs.json, settings.json, daily logs, or repo with interactive prof options menu",
       "addedDate": "2026-11-30",
       "requiredTools": ["powershell"]
     }

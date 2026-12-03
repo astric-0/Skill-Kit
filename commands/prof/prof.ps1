@@ -25,6 +25,7 @@ $ErrorActionPreference = "Stop"
 $ProfExePath      = "C:\Code\prof\build\bin\prof.exe"
 $ProfRepoPath     = "C:\Code\prof"
 $ProfDataDir      = Join-Path $env:USERPROFILE ".prof-app"
+$ProfLogsDir      = Join-Path $env:LOCALAPPDATA "prof\logs"
 $ProfsJsonPath    = Join-Path $ProfDataDir "profs.json"
 $SettingsJsonPath = Join-Path $ProfDataDir "settings.json"
 $DefaultLessons   = "C:\Notes\lessons"
@@ -36,6 +37,7 @@ $MenuActions = [ordered]@{
     "index"    = "Open lessons INDEX.md in VS Code"
     "profs"    = "Edit profs.json personas (Dev, Phil, etc.) in VS Code"
     "settings" = "Edit settings.json (theme, ghost mode, model) in VS Code"
+    "logs"     = "Open daily diagnostic logs folder (default: VS Code, or vs/ex/ps)"
     "code"     = "Open C:\Code\prof repository (default: VS Code, or vs/ex/ps)"
     "build"    = "Rebuild frontend + prof.exe (npm run build + wails build)"
     "help"     = "Show command documentation and usage examples"
@@ -70,6 +72,7 @@ function Show-Help {
     Write-Host "  prof index            Open lessons INDEX.md in VS Code"
     Write-Host "  prof profs            Open ~/.prof-app/profs.json in VS Code"
     Write-Host "  prof settings         Open ~/.prof-app/settings.json in VS Code"
+    Write-Host "  prof logs [op]        Open %LOCALAPPDATA%\prof\logs (op: vs [default], ex, ps)"
     Write-Host "  prof code [op]        Open C:\Code\prof (op: vs [default], ex, ps)"
     Write-Host "  prof build            Rebuild frontend assets and prof.exe"
     Write-Host "  prof ... dry          Preview target path / action without executing"
@@ -79,6 +82,7 @@ function Show-Help {
     Write-Host "  App binary : $ProfExePath" -ForegroundColor DarkGray
     Write-Host "  Lessons    : $(Get-LessonsDir)" -ForegroundColor DarkGray
     Write-Host "  Config     : $ProfDataDir" -ForegroundColor DarkGray
+    Write-Host "  Logs       : $ProfLogsDir" -ForegroundColor DarkGray
     Write-Host "  Repo       : $ProfRepoPath" -ForegroundColor DarkGray
     Write-Host ""
 }
@@ -256,7 +260,7 @@ function Invoke-OptionsMenu {
             $out += $parts[1..($parts.Count - 1)]
         }
 
-        if ($resolved -in @("lessons", "code") -and -not ($out | Where-Object { $ValidOpeners -contains $_.ToLower() })) {
+        if ($resolved -in @("lessons", "logs", "code") -and -not ($out | Where-Object { $ValidOpeners -contains $_.ToLower() })) {
             $op = (Read-Host "Opener for '$resolved': [vs] VS Code (default), [ex] Explorer, [ps] PowerShell").Trim().ToLower()
             if (-not [string]::IsNullOrWhiteSpace($op)) {
                 if ($ValidOpeners -notcontains $op) {
@@ -335,6 +339,10 @@ try {
         }
         "settings" {
             Open-TargetPath -Path $SettingsJsonPath -Opener $opener -IsFile $true -DryRun $dryRun
+            if ($UsedOptionsMenu -and $dryRun) { $PauseOnExit = $true }
+        }
+        "logs" {
+            Open-TargetPath -Path $ProfLogsDir -Opener $opener -IsFile $false -DryRun $dryRun
             if ($UsedOptionsMenu -and $dryRun) { $PauseOnExit = $true }
         }
         "code" {
