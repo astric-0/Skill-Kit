@@ -99,7 +99,7 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### prof
 - **Path**: `skills/prof/`
-- **Description**: Teaches software development, philosophy, and technical concepts with core mental models, diagrams, quick uses, gotchas, a gentle correction corner, Socratic questions, lesson notes (`C:\Notes\lessons\`), interactive quizzes, and hands-on labs. Includes `[prof-app]` companion protocol (`app-protocol.md`).
+- **Description**: Teaches software development, philosophy, song lyrics/poetics (Dev, Phil, and Ric personas), and technical concepts with core mental models, diagrams, quick uses, gotchas, a gentle correction corner, Socratic questions, lesson notes (`C:\Notes\lessons\`), interactive quizzes, Thought Experiments, Reflect (Personal Mirror), and hands-on labs. Includes `[prof-app]` companion protocol (`app-protocol.md`).
 - **Dependencies**: None
 - **Required Tools**: `powershell` (optional, read-only fact verification)
 - **Installed at**: `~/.gemini/config/skills/prof/` (global)
