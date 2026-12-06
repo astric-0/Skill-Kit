@@ -7,13 +7,20 @@
     close-issue log,notes
     close-issue ytd-6 1,2
     close-issue all YTD-6
+    close-issue 1,2,4 YTD-6 -Status fixed -NonInteractive
 #>
 param(
     [Parameter(Position = 0)]
     [string]$Arg1,
 
     [Parameter(Position = 1)]
-    [string]$Arg2
+    [string]$Arg2,
+
+    [string]$Status,
+
+    [string]$Note,
+
+    [switch]$NonInteractive
 )
 
 $ErrorActionPreference = "Stop"
@@ -111,13 +118,19 @@ function Resolve-CloseContext {
         throw "Project '$short' not found in $NotesProjectsRoot."
     }
 
-    Write-Host ""
-    Write-Host "Close status:" -ForegroundColor DarkGray
-    Write-Host "  [1] fixed"
-    Write-Host "  [2] non-issue"
-    Write-Host "  [3] paused"
-    $statusInput = Read-Host "Select status (1-3 or custom, default: fixed)"
-    $status = switch ($statusInput.Trim().ToLower()) {
+    if (-not [string]::IsNullOrWhiteSpace($Status)) {
+        $statusInput = $Status
+    } elseif ($NonInteractive) {
+        $statusInput = "fixed"
+    } else {
+        Write-Host ""
+        Write-Host "Close status:" -ForegroundColor DarkGray
+        Write-Host "  [1] fixed"
+        Write-Host "  [2] non-issue"
+        Write-Host "  [3] paused"
+        $statusInput = Read-Host "Select status (1-3 or custom, default: fixed)"
+    }
+    $resolvedStatus = switch ($statusInput.Trim().ToLower()) {
         ""          { "fixed" }
         "1"         { "fixed" }
         "fixed"     { "fixed" }
@@ -128,7 +141,11 @@ function Resolve-CloseContext {
         default     { $statusInput.Trim().ToLower() }
     }
 
-    $note = Read-Host "Closing note (optional, Enter to skip)"
+    if ($PSBoundParameters.ContainsKey('Note') -or $NonInteractive) {
+        $resolvedNote = if ($null -eq $Note) { "" } else { $Note.Trim() }
+    } else {
+        $resolvedNote = (Read-Host "Closing note (optional, Enter to skip)").Trim()
+    }
 
     return [PSCustomObject]@{
         Project     = $project
@@ -136,8 +153,8 @@ function Resolve-CloseContext {
         IssueId     = $issueId
         IssueKey    = "$short-$issueId"
         IssueFolder = Join-Path (Join-Path $project.Folder "Issues") "$short-$issueId"
-        Status      = $status
-        Note        = $note.Trim()
+        Status      = $resolvedStatus
+        Note        = $resolvedNote
     }
 }
 
@@ -329,7 +346,7 @@ function Resolve-SelectedSteps {
 
 try {
     $AskEachStep = $false
-    if ($IsInteractive) {
+    if ($IsInteractive -and -not $NonInteractive) {
         Show-StepMenu
         $StepsArg = Read-Host "Select steps (e.g. 1,2,3 | log,notes | all | Enter for Y/n)"
         if ([string]::IsNullOrWhiteSpace($StepsArg)) {
@@ -366,7 +383,7 @@ catch {
     Write-Host "Error: $_" -ForegroundColor Red
 }
 finally {
-    if ($IsInteractive -or $HasError) {
+    if (($IsInteractive -or $HasError) -and -not $NonInteractive) {
         Write-Host ""
         Read-Host "Press Enter to close" | Out-Null
     }

@@ -20,7 +20,8 @@ Complements `init-issue` by keeping your monthly work log, local issue notes, Gi
 - **Upfront inputs:** Issue reference (`<SHORT>-<ID>`), close status (`[1] fixed` default, `[2] non-issue`, `[3] paused`, or any custom status string such as `done`), and an optional one-line closing note (`Enter` to skip).
 - **Interactive menu (`close-issue`):** Accepts CSV numbers (`1,2,3`), names (`log,notes`), `all`, or **empty (`Enter`)** for `[Y/n]` step-by-step confirmation.
 - **Direct CLI (`close-issue <steps> [<issue>]` or `close-issue <issue> [<steps>]`):** Supports flexible argument order when `<issue>` matches `<SHORT>-<ID>`.
-- **Window behavior:** Pauses (`Press Enter to close`) when launched interactively or if an error occurs.
+- **Non-interactive flags (`-Status`, `-Note`, `-NonInteractive`):** Bypasses `Read-Host` prompts (defaulting status to `fixed` and skipping the `Press Enter to close` pause on error/completion) for script/agent automation.
+- **Window behavior:** Pauses (`Press Enter to close`) when launched interactively or if an error occurs (unless `-NonInteractive` is set).
 
 ## Usage Examples
 
@@ -30,6 +31,7 @@ close-issue 1,2,3
 close-issue log,notes
 close-issue ytd-6 1,2
 close-issue all ytd-6
+close-issue 1,2,4 ytd-6 -Status fixed -NonInteractive
 ```
 
 ## Dependencies & Side Effects

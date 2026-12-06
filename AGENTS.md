@@ -78,9 +78,9 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### close-issue
 - **Path**: `skills/close-issue/`
-- **Description**: Closes or wraps up a project issue session: verifies the local issue branch, checks repository standards and PR templates, promotes reusable KB findings via `compass`, generates `pr-description.md` in the issue folder, and updates the `issue.md` session log.
-- **Dependencies**: `compass`
-- **Required Tools**: `git`
+- **Description**: Closes or wraps up a project issue session: verifies the local issue branch, checks repository standards and PR templates, promotes reusable KB findings via `compass`, generates `pr-description.md`, and updates `issue.md`. Supports `close-issue auto` to run PR suitability checks, `post-pr`, confirmed `--squash` merge, `close-issue 1,2,4 <SHORT>-<ID>`, and optional `release`.
+- **Dependencies**: `compass`, `post-pr`, `release`
+- **Required Tools**: `git`, `gh`, `close-issue`
 - **Installed at**: `~/.gemini/config/skills/close-issue/` (global)
 
 ### post-pr
@@ -173,7 +173,7 @@ All external tools required across all skills. Use this as a sanity check on a n
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
 | `git` | skill-kit-manager, init-project, release, close-issue, post-pr, compass, repo-publish | `winget install Git.Git` | Version control — used for local commits, tags, KB repo, and project init |
-| `gh` | fetch-issue, init-issue, init-project, add-issue, release, post-pr, repo-publish | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, PRs, and releases |
+| `gh` | fetch-issue, init-issue, init-project, add-issue, release, close-issue, post-pr, repo-publish | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, PRs, and releases |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 | `powershell` | command-author, skill-kit-manager, prof, commands | _Built into Windows 10+_ | Runs command scripts, Skill-Kit audit, and read-only checks |
 | `go` | app-architect (Wails blueprint) | `winget install GoLang.Go` | Go toolchain (`1.22+`) for Wails desktop apps |
