@@ -230,10 +230,12 @@ $Steps = @(
                     return
                 }
 
-                $branch = "issue-$($ctx.IssueId)"
-                $existing = git branch --list $branch
-                if ($existing) {
+                $branch = $ctx.IssueKey
+                $legacyBranch = "issue-$($ctx.IssueId)"
+                if (git branch --list $branch) {
                     git checkout $branch
+                } elseif (git branch --list $legacyBranch) {
+                    git checkout $legacyBranch
                 } else {
                     git checkout -b $branch
                 }

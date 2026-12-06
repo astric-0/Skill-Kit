@@ -13,7 +13,7 @@ Starting work on an issue typically involves several repetitive setup tasks acro
 | 1 | `edge` | Opens `<GitHubUrl>/issues/<ID>` in Microsoft Edge (falls back to default browser if `msedge` isn't found). |
 | 2 | `folder` | Creates `C:\Notes\Projects\<SHORT>\Issues\<SHORT>-<ID>\` and seeds `issue.md` with project metadata if missing. |
 | 3 | `notes` | Opens the issue notes folder in VS Code (falls back to Explorer if `code` is missing). |
-| 4 | `git` | Checks `git status --porcelain` in the project's code repo (`meta.md`). Warns and skips if the working tree is dirty; otherwise checks out or creates `issue-<ID>`. |
+| 4 | `git` | Checks `git status --porcelain` in the project's code repo (`meta.md`). Warns and skips if the working tree is dirty; otherwise checks out `<SHORT>-<ID>` (or legacy `issue-<ID>` if present) or creates `<SHORT>-<ID>`. |
 | 5 | `log` | Appends a row to `C:\Commands\init-issue\logs\<year>\<MM - MMMM>.md` (`Project \| Start Date \| Issue ID \| Issue Title \| End Date \| Status`). Fetches the title via `gh` when available and skips with a warning if `<SHORT>-<ID>` is already logged in that file. |
 
 ## Inputs & Launch Modes
@@ -45,4 +45,4 @@ init-issue all YTD-6
 - **Touches:**
   - `C:\Notes\Projects\<SHORT>\Issues\<SHORT>-<ID>\issue.md`
   - `C:\Commands\init-issue\logs\<year>\<MM - MMMM>.md`
-  - Git branch `issue-<ID>` in the project's code repo
+  - Git branch `<SHORT>-<ID>` in the project's code repo

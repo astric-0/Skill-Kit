@@ -33,7 +33,7 @@ Read the project's `meta.md` to get:
 ### 2. Check Local Issue Branch & Git State
 
 In the local code repository:
-1. Check whether a local branch exists for the issue (e.g., `issue-<ID>`, `<SHORT>-<ID>`, or the currently checked-out branch):
+1. Check whether a local branch exists for the issue (e.g., `<SHORT>-<ID>`, legacy `issue-<ID>`, or the currently checked-out branch):
    ```sh
    git branch --list "*<ID>*"
    ```

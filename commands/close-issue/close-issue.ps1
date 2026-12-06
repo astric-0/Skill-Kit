@@ -282,10 +282,18 @@ $Steps = @(
 
             $repo = $ctx.Project.GitHubUrl
             if ($ctx.Status -ne "non-issue") {
-                $branch = "issue-$($ctx.IssueId)"
-                $prsJson = gh pr list --repo $repo --head $branch --state all --json number,state,mergedAt,url 2>$null
-                if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($prsJson)) {
-                    $prs = $prsJson | ConvertFrom-Json
+                $prs = @()
+                foreach ($candidateBranch in @($ctx.IssueKey, "issue-$($ctx.IssueId)")) {
+                    $prsJson = gh pr list --repo $repo --head $candidateBranch --state all --json number,state,mergedAt,url 2>$null
+                    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($prsJson)) {
+                        $parsed = @($prsJson | ConvertFrom-Json)
+                        if ($parsed.Count -gt 0) {
+                            $prs = $parsed
+                            break
+                        }
+                    }
+                }
+                if ($prs.Count -gt 0) {
                     $openPr = $prs | Where-Object { $_.state -eq "OPEN" } | Select-Object -First 1
                     if ($openPr) {
                         Write-Host "  [WARN] PR #$($openPr.number) ($($openPr.url)) is still OPEN (not merged). Merge the PR before closing the issue on GitHub." -ForegroundColor Yellow
