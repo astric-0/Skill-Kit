@@ -114,13 +114,48 @@ function Resolve-IssueContext {
 
     $issueFolder = Join-Path (Join-Path $project.Folder "Issues") "$short-$issueId"
     $issueTitle = $null
-    if ($project.GitHubUrl -and (Get-Command gh -ErrorAction SilentlyContinue)) {
-        try {
-            $ghTitle = gh issue view $issueId --repo $project.GitHubUrl --json title -q .title 2>$null
-            if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($ghTitle)) {
-                $issueTitle = $ghTitle.Trim()
+    if ($project.GitHubUrl) {
+        if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+            Write-Host ""
+            Write-Host "[WARN] 'gh' CLI not found; cannot verify if issue #$issueId exists on GitHub ($($project.GitHubUrl))." -ForegroundColor Yellow
+            $proceed = Read-Host "Proceed with setup anyway? [y/N]"
+            if ($proceed.Trim().ToLower() -notin @('y', 'yes')) {
+                return $null
             }
-        } catch {}
+        } else {
+            $ghOutput = $null
+            $ghExit = 1
+            $prevEap = $ErrorActionPreference
+            $ErrorActionPreference = "Continue"
+            try {
+                $ghOutput = gh issue view $issueId --repo $project.GitHubUrl --json title -q .title 2>&1
+                $ghExit = $LASTEXITCODE
+            } catch {
+                $ghOutput = $_.Exception.Message
+                $ghExit = 1
+            } finally {
+                $ErrorActionPreference = $prevEap
+            }
+
+            $ghText = ($ghOutput | Out-String).Trim()
+            if ($ghExit -eq 0 -and -not [string]::IsNullOrWhiteSpace($ghText)) {
+                $issueTitle = $ghText
+            } else {
+                Write-Host ""
+                if ($ghText -match 'Could not resolve to an Issue|not found|404') {
+                    Write-Host "[WARN] Issue #$issueId was not found on GitHub ($($project.GitHubUrl))." -ForegroundColor Yellow
+                } else {
+                    Write-Host "[WARN] Could not verify issue #$issueId on GitHub ($($project.GitHubUrl))." -ForegroundColor Yellow
+                    if ($ghText) {
+                        Write-Host "       $ghText" -ForegroundColor DarkYellow
+                    }
+                }
+                $proceed = Read-Host "Proceed with setup anyway? [y/N]"
+                if ($proceed.Trim().ToLower() -notin @('y', 'yes')) {
+                    return $null
+                }
+            }
+        }
     }
 
     return [PSCustomObject]@{
@@ -344,22 +379,26 @@ try {
     }
 
     $ctx = Resolve-IssueContext -RefInput $IssueRefArg
-
-    foreach ($step in $selectedSteps) {
-        if ($AskEachStep) {
-            $ans = Read-Host "`nRun [$($step.Index)] $($step.Name) - $($step.Label)? [Y/n]"
-            if (-not [string]::IsNullOrWhiteSpace($ans) -and $ans.Trim().ToLower() -notin @('y', 'yes')) {
-                Write-Host "  Skipped [$($step.Index)] $($step.Name)." -ForegroundColor DarkGray
-                continue
-            }
-        }
+    if (-not $ctx) {
         Write-Host ""
-        Write-Host "--> [$($step.Index)] $($step.Name): $($step.Label)" -ForegroundColor Yellow
-        & $step.Action $ctx
-    }
+        Write-Host "Setup cancelled." -ForegroundColor DarkGray
+    } else {
+        foreach ($step in $selectedSteps) {
+            if ($AskEachStep) {
+                $ans = Read-Host "`nRun [$($step.Index)] $($step.Name) - $($step.Label)? [Y/n]"
+                if (-not [string]::IsNullOrWhiteSpace($ans) -and $ans.Trim().ToLower() -notin @('y', 'yes')) {
+                    Write-Host "  Skipped [$($step.Index)] $($step.Name)." -ForegroundColor DarkGray
+                    continue
+                }
+            }
+            Write-Host ""
+            Write-Host "--> [$($step.Index)] $($step.Name): $($step.Label)" -ForegroundColor Yellow
+            & $step.Action $ctx
+        }
 
-    Write-Host ""
-    Write-Host "Done ($($ctx.IssueKey))." -ForegroundColor Green
+        Write-Host ""
+        Write-Host "Done ($($ctx.IssueKey))." -ForegroundColor Green
+    }
 }
 catch {
     $HasError = $true
