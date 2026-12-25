@@ -117,6 +117,14 @@
       "addedDate": "2026-12-01",
       "global": true,
       "requiredTools": ["git", "gh"]
+    },
+    {
+      "name": "agents-md-guardian",
+      "path": "skills/agents-md-guardian",
+      "description": "Passive-active steward for a repository's AGENTS.md: watches changes, patterns, coding standards, architecture boundaries, UI tokens, basic info, and gotchas; checks alignment; and asks before committing",
+      "addedDate": "2026-12-26",
+      "global": true,
+      "requiredTools": ["git"]
     }
   ],
   "commands": [

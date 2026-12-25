@@ -118,6 +118,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `git`, `gh`
 - **Installed at**: `~/.gemini/config/skills/repo-publish/` (global)
 
+### agents-md-guardian
+- **Path**: `skills/agents-md-guardian/`
+- **Description**: Passive-active steward for a repository's `AGENTS.md` (or `agent.md`): watches changes, patterns, coding standards, architecture boundaries, UI styling/theme tokens, basic project info, and hard-won gotchas; checks alignment/drift; and asks the user before committing whether to update `AGENTS.md`.
+- **Dependencies**: None
+- **Required Tools**: `git`
+- **Installed at**: `~/.gemini/config/skills/agents-md-guardian/` (global)
+
 ## Commands Registry
 
 ### init-issue
@@ -172,7 +179,7 @@ All external tools required across all skills. Use this as a sanity check on a n
 
 | Tool | Required By | Install Command | Notes |
 |---|---|---|---|
-| `git` | skill-kit-manager, init-project, release, close-issue, post-pr, compass, repo-publish | `winget install Git.Git` | Version control — used for local commits, tags, KB repo, and project init |
+| `git` | skill-kit-manager, init-project, release, close-issue, post-pr, compass, repo-publish, agents-md-guardian | `winget install Git.Git` | Version control — used for local commits, tags, KB repo, and project init |
 | `gh` | fetch-issue, init-issue, init-project, add-issue, release, close-issue, post-pr, repo-publish | `winget install GitHub.cli` | GitHub CLI — fetches/creates issues, repos, PRs, and releases |
 | `curl` | fetch-issue, init-issue | _Built into Windows 10+_ | Downloads attachments and calls Conversations API |
 | `powershell` | command-author, skill-kit-manager, prof, commands | _Built into Windows 10+_ | Runs command scripts, Skill-Kit audit, and read-only checks |
