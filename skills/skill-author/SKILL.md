@@ -18,7 +18,7 @@ Actively notice repeatable workflows or skill gaps while working, **without turn
 
 1. **Silent Until Signal:** Never interrupt mid-debugging. Only surface a 1–2 line `skill-author:` nudge *after* a non-trivial fix or workflow is verified complete — at most **1 nudge per turn**.
 2. **Skill vs. KB (`compass`) Boundary:** Single facts/gotchas (e.g., one CLI flag quirk) go to `compass` (`_inbox`), **not** a new skill. Nudge with `skill-author` only for repeatable multi-step workflows or clear gaps in an existing skill (all 3 harvest gates must pass).
-3. **Cross-Session Evidence:** Before suggesting a new skill or update, check existing footprints (`C:\Notes\kb\`, recent `C:\Notes\Projects\*\Issues\*\issue.md` logs, or active CLI session history if available) so suggestions cite real recurrence rather than guessing.
+3. **Cross-Session Evidence:** Before suggesting a new skill or update, check existing footprints (`C:\Notes\kb\`, recent `C:\Code\*\work\Issues\*\issue.md` logs, or active CLI session history if available) so suggestions cite real recurrence rather than guessing.
 
 ## Modes
 
@@ -33,7 +33,7 @@ Actively notice repeatable workflows or skill gaps while working, **without turn
 ### Mode 2: From a Past Conversation or Issue
 1. Locate the target conversation using the current tool's capabilities:
    - Check if the active CLI/agent exposes a conversation history tool or local session logs (e.g., Antigravity's `conversations` skill + `transcript.jsonl`, or the active tool's own session storage).
-   - Optionally check `issue.md` under `C:\Notes\Projects\<SHORT>\Issues\` for session logs.
+   - Optionally check `issue.md` under `C:\Code\<repo>\work\Issues\` for session logs.
    - If past transcripts aren't accessible in the current tool, tell the user and ask them to paste or point to the relevant context.
 2. Extract the working procedure, ignoring failed attempts, and generalize it.
 

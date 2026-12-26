@@ -24,7 +24,6 @@ $ErrorActionPreference = "Stop"
 $IsInteractive = [string]::IsNullOrWhiteSpace($ProjectArg)
 $HasError = $false
 
-$NotesProjectsRoot = "C:\Notes\Projects"
 $CodeRoot = "C:\Code"
 $ValidOpeners = @("vs", "ex", "ps", "gb", "gh", "issues", "pr")
 
@@ -32,44 +31,30 @@ function Get-RepoCatalog {
     $repos = @()
     $seenPaths = @{}
 
-    if (Test-Path $NotesProjectsRoot) {
-        foreach ($dir in (Get-ChildItem -Directory $NotesProjectsRoot)) {
-            $metaPath = Join-Path $dir.FullName "meta.md"
-            if (-not (Test-Path $metaPath)) { continue }
-
-            $raw = Get-Content $metaPath -Raw
+    if (Test-Path $CodeRoot) {
+        foreach ($dir in (Get-ChildItem -Directory $CodeRoot)) {
+            $metaPath = Join-Path (Join-Path $dir.FullName "work") "meta.md"
             $shortName = $dir.Name
-            if ($raw -match '(?m)^shortName:\s*(.+)$') { $shortName = $Matches[1].Trim() }
-
             $name = $dir.Name
-            if ($raw -match '(?m)^name:\s*(.+)$') { $name = $Matches[1].Trim() }
-
-            $codePath = $null
-            if ($raw -match '(?m)\*\*Code\*\*:\s*`([^`]+)`') { $codePath = $Matches[1].Trim().TrimEnd('\') }
-
+            $codePath = $dir.FullName
             $githubUrl = $null
-            if ($raw -match '(?m)\*\*GitHub\*\*:\s*`?(https://github\.com/[^\s`]+)`?') {
-                $githubUrl = $Matches[1].Trim().TrimEnd('/')
+
+            if (Test-Path $metaPath) {
+                $raw = Get-Content $metaPath -Raw
+                if ($raw -match '(?m)^shortName:\s*(.+)$') { $shortName = $Matches[1].Trim() }
+                if ($raw -match '(?m)^name:\s*(.+)$') { $name = $Matches[1].Trim() }
+                if ($raw -match '(?m)\*\*Code\*\*:\s*`([^`]+)`') { $codePath = $Matches[1].Trim().TrimEnd('\') }
+                if ($raw -match '(?m)\*\*GitHub\*\*:\s*`?(https://github\.com/[^\s`]+)`?') {
+                    $githubUrl = $Matches[1].Trim().TrimEnd('/')
+                }
             }
 
-            if ($codePath) { $seenPaths[$codePath.ToLower()] = $true }
+            $seenPaths[$dir.FullName.ToLower()] = $true
             $repos += [PSCustomObject]@{
                 Name      = $name
                 ShortName = $shortName.ToUpper()
                 CodePath  = $codePath
                 GitHubUrl = $githubUrl
-            }
-        }
-    }
-
-    if (Test-Path $CodeRoot) {
-        foreach ($dir in (Get-ChildItem -Directory $CodeRoot)) {
-            if ($seenPaths.ContainsKey($dir.FullName.ToLower())) { continue }
-            $repos += [PSCustomObject]@{
-                Name      = $dir.Name
-                ShortName = $dir.Name.ToUpper()
-                CodePath  = $dir.FullName
-                GitHubUrl = $null
             }
         }
     }
@@ -97,7 +82,7 @@ function Find-Repo {
     param([string]$Query)
     $repos = Get-RepoCatalog
     if ($repos.Count -eq 0) {
-        throw "No repositories found in $NotesProjectsRoot or $CodeRoot."
+        throw "No repositories found in $CodeRoot."
     }
 
     $q = $Query.Trim()

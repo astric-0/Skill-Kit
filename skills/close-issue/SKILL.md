@@ -23,9 +23,9 @@ Wraps up work on a project issue by verifying the local issue branch, inspecting
 
 ### 1. Resolve Issue & Repository Context
 
-Determine the project short name (`<SHORT>`) and issue ID (`<ID>`) from user input or the current issue workspace path (e.g., `Projects/<SHORT>/Issues/<SHORT>-<ID>/`).
+Determine the project short name (`<SHORT>`) and issue ID (`<ID>`) from user input or the current issue workspace path (e.g., `C:\Code\<repo>\work\Issues\<SHORT>-<ID>\`).
 
-Read the project's `meta.md` to get:
+Read the project's `<repo>\work\meta.md` (scanning `C:\Code\*\work\meta.md` if needed) to get:
 - Local code repository path
 - GitHub repository (`owner/repo`)
 - Project short name

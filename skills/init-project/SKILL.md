@@ -1,16 +1,16 @@
 ---
 name: init-project
 description: >-
-  Scaffolds a new project following the workspace conventions: creates the
-  C:\Notes\Projects\<SHORT>\ folder with meta.md and Issues\, creates the code
-  directory under C:\Code\, and optionally initializes git and a GitHub repo.
-  Use when starting a brand new project.
+  Scaffolds a new project following the workspace conventions: creates the code
+  directory under C:\Code\<code-folder-name>\, creates local work\meta.md and
+  work\Issues\ (excluded via .git/info/exclude), and optionally initializes git
+  and a GitHub repo. Use when starting a brand new project.
 ---
 
 # init-project
 
-Initializes a new project across both the Notes tracking workspace and the Code
-workspace.
+Initializes a new project in the Code workspace with a local, git-excluded
+`work\` directory (`meta.md` + `Issues\`) for issue tracking.
 
 ## Prerequisites
 
@@ -23,23 +23,23 @@ workspace.
 
 Collect (or confirm) with the user before creating anything:
 - **Project Name**: Human-readable name (e.g., `YT Downloader`)
-- **Short Name**: 3-letter uppercase code (e.g., `YTD`) — used for `C:\Notes\Projects\<SHORT>\` and `<SHORT>-<IssueID>` session naming
+- **Short Name**: 3–4 letter uppercase code (e.g., `YTD`) — used for `<SHORT>-<IssueID>` folders and session naming
 - **Code Folder Name**: Directory name under `C:\Code\` (e.g., `yt-downloader`)
 - **Description**: One-line summary
 - **Tech Stack**: Languages/frameworks (or `TBD`)
 - **GitHub Repo**: Whether to create a new public/private repo via `gh`, link an existing one, or skip for now
 
-Verify the short name isn't already used in `C:\Notes\Projects\`.
+Verify the short name isn't already used in any `C:\Code\*\work\meta.md`.
 
 ### 2. Create Workspace Folders
 
 Create:
-- `C:\Notes\Projects\<SHORT>\Issues\`
 - `C:\Code\<code-folder-name>\`
+- `C:\Code\<code-folder-name>\work\Issues\`
 
-### 3. Create `meta.md`
+### 3. Create `work\meta.md`
 
-Write `C:\Notes\Projects\<SHORT>\meta.md`:
+Write `C:\Code\<code-folder-name>\work\meta.md`:
 
 ```markdown
 ---
@@ -72,7 +72,11 @@ created: <YYYY-MM-DD>
   gh repo create <repo-name> --<public|private> --description "<description>" --clone=false
   ```
 - Initialize local git in `C:\Code\<code-folder-name>\` if requested (`git init -b main` and add remote).
+- Add `/work/` (anchored to repo root so nested folders named `work` stay trackable) to `.git/info/exclude` (never commit `work/` to the repo's `.gitignore`):
+  ```powershell
+  Add-Content -Path "C:\Code\<code-folder-name>\.git\info\exclude" -Value "`n# Local issue/work tracking`n/work/"
+  ```
 
 ### 5. Report
 
-Summarize the created paths, `meta.md` location, and GitHub repo URL (if created).
+Summarize the created paths, `work\meta.md` location, `.git/info/exclude` entry, and GitHub repo URL (if created).

@@ -15,7 +15,7 @@ recommendations, keeping creation gated behind explicit user approval.
 ## Prerequisites
 
 - `gh` CLI authenticated (for reading existing issues and creating approved ones)
-- Target GitHub repo (`<owner>/<repo>`) from user input, current git remote, or project `meta.md`
+- Target GitHub repo (`<owner>/<repo>`) from user input, current git remote, or repo `work\meta.md`
 
 ## Procedure
 

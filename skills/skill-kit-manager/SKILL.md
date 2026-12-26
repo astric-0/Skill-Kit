@@ -20,9 +20,9 @@ The user organizes work across two root directories:
 
 | Path | Purpose |
 |---|---|
-| `C:\Notes\` | Development notes, project tracking, learning |
-| `C:\Notes\Projects\<project-name>\meta.md` | Project metadata (name, shortName, description, local code path, GitHub URL, tech stack, status, created date) |
-| `C:\Notes\Projects\<project-name>\Issues\` | Local issue tracking with `NNN-title.md` naming convention |
+| `C:\Notes\` | Knowledge base & learning notes (`lessons\`, `kb\`) |
+| `C:\Code\<repo>\work\meta.md` | Local, git-excluded project metadata (excluded via `.git/info/exclude`: name, shortName, description, local code path, GitHub URL, tech stack, status, created date) |
+| `C:\Code\<repo>\work\Issues\` | Local, git-excluded issue tracking (`<SHORT>-<ID>\issue.md`) |
 | `C:\Code\` | Source code for all projects |
 | `C:\Commands\` | User terminal & `Win + R` commands (`.ps1` + `.cmd` pairs, on User `PATH`) |
 | `C:\Code\Skill-Kit\` | **This repo** — portable skills, commands, tools, and scripts |
@@ -202,7 +202,7 @@ All external tools required across all skills. Use this for sanity checks on a n
 
 ## Issue Naming Convention
 
-When creating issues in `C:\Notes\Projects\<project>\Issues\`:
+When creating issues in `C:\Code\<repo>\work\Issues\`:
 - Format: `NNN-short-title.md` (e.g., `001-setup-project.md`)
 - Each issue file has this structure:
   ```markdown
@@ -223,7 +223,7 @@ When creating issues in `C:\Notes\Projects\<project>\Issues\`:
 
 ## Project meta.md Convention
 
-When creating `meta.md` for a project in `C:\Notes\Projects\<project>\`:
+When creating `meta.md` for a project in `C:\Code\<repo>\work\`:
 ```markdown
 ---
 name: <Project Name>

@@ -65,7 +65,7 @@ Confirm with the user before initializing/pushing:
    ```powershell
    gh repo create <owner>/<repo> --<public|private> --description "<desc>" --source . --remote origin --push
    ```
-3. If `C:\Notes\Projects\<SHORT>\meta.md` exists, update its `GitHub:` field with the new URL.
+3. If `work\meta.md` exists in the repo, update its `GitHub:` field with the new URL (keep `work/` in `.git/info/exclude`).
 4. If creating a tagged binary release, hand off to the `release` skill.
 
 ## Rules

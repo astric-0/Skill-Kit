@@ -15,7 +15,7 @@ Fetches a GitHub issue from a project's GitHub repo and creates/updates a local
 ## Prerequisites
 
 - `gh` CLI authenticated
-- Project must have a `meta.md` in `C:\Notes\Projects\<shortName>\` with the GitHub repo URL
+- Project must have a `meta.md` in `C:\Code\<repo>\work\` (excluded via `.git/info/exclude`) with the GitHub repo URL (or a git `origin` remote)
 
 ## Procedure
 
@@ -23,10 +23,10 @@ Fetches a GitHub issue from a project's GitHub repo and creates/updates a local
 
 Determine the project and issue number from one of these sources (in priority order):
 1. **Explicit arguments** — user says "fetch issue 3 for YTD"
-2. **Current folder context** — if inside `C:\Notes\Projects\<shortName>\Issues\NNN-*`, parse the short name and issue number
+2. **Current folder context** — if inside `C:\Code\<repo>\work\Issues\<SHORT>-<ID>\` (or `NNN-*`), parse the short name and issue number
 3. **Ask the user** — if neither is available
 
-Read the project's `meta.md` to get the GitHub repo URL. Extract the owner/repo
+Read the project's `C:\Code\<repo>\work\meta.md` (or run `git remote get-url origin`) to get the GitHub repo URL. Extract the owner/repo
 (e.g., `<owner>/<repo>`).
 
 ### 2. Fetch the issue from GitHub
@@ -43,7 +43,7 @@ If the issue does NOT exist on GitHub:
 
 ### 3. Ensure the issue folder exists
 
-The issue folder path is: `C:\Notes\Projects\<shortName>\Issues\<NNN>-<slugified-title>\`
+The issue folder path is: `C:\Code\<repo>\work\Issues\<SHORT>-<ID>\` (legacy `NNN-<slugified-title>\` folders are also accepted if present).
 
 - `NNN` = zero-padded issue number (e.g., `001`, `012`)
 - Slugified title = lowercase, spaces to hyphens, remove special chars, max 50 chars

@@ -98,7 +98,7 @@ How:
 
 ## Mode 5 — backfill ("mine issue <ID> into kb")
 
-For an already-closed issue: read its folder in `C:\Notes\Projects\<SHORT>\Issues\` (and accessible session transcripts if supported by the current tool), extract candidates with the two tests, write them to `<scope>\_inbox\<ISSUE-ID>.md`, then run **promote**.
+For an already-closed issue: read its folder in `C:\Code\<repo>\work\Issues\` (and accessible session transcripts if supported by the current tool), extract candidates with the two tests, write them to `<scope>\_inbox\<ISSUE-ID>.md`, then run **promote**.
 
 ## Report Style
 

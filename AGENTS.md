@@ -13,9 +13,8 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 | Path | Purpose |
 |---|---|
-| `C:\Notes\` | Core folder for development notes, project tracking, and learning |
-| `C:\Notes\Projects\<name>\` | Per-project tracking (meta.md, Issues/, etc.) |
-| `C:\Code\` | Source code for all projects |
+| `C:\Notes\` | Core folder for knowledge base and learning notes (`lessons\`, `kb\`) |
+| `C:\Code\` | Source code for all projects (local issue tracking under `<repo>\work\`, excluded via `.git/info/exclude`) |
 | `C:\Code\Skill-Kit\` | This repo — portable skills and tools |
 
 ## Skills Registry
@@ -43,7 +42,7 @@ skill structure (`SKILL.md` with YAML frontmatter).
 
 ### init-project
 - **Path**: `skills/init-project/`
-- **Description**: Scaffolds a new project following workspace conventions (`C:\Notes\Projects\<SHORT>\meta.md`, `Issues\`, `C:\Code\<name>\`) and optionally initializes git and a GitHub repo.
+- **Description**: Scaffolds a new project following workspace conventions (`C:\Code\<name>\`, local git-excluded `work\meta.md` and `work\Issues\`) and optionally initializes git and a GitHub repo.
 - **Dependencies**: None
 - **Required Tools**: `git`, `gh`
 - **Installed at**: `~/.gemini/config/skills/init-project/` (global)
@@ -141,6 +140,13 @@ skill structure (`SKILL.md` with YAML frontmatter).
 - **Required Tools**: `powershell`, `git`, `gh` (optional, for PR/issue close)
 - **Installed at**: `C:\Commands\`
 
+### work
+- **Path**: `commands/work/`
+- **Description**: Opens a repo's local, git-excluded `work\` folder, an issue folder under `work\Issues\`, or issue logs in VS Code (`vs`, default), Explorer (`ex`), or PowerShell (`ps`).
+- **Steps**: Single-step launcher (`issues`, `work`/`project`, `logs`, `root`, plus `<SHORT>-<ID>` / `<SHORT>` shorthand)
+- **Required Tools**: `powershell`, `code` (optional, VS Code), `wt` (optional, Windows Terminal)
+- **Installed at**: `C:\Commands\`
+
 ### notes
 - **Path**: `commands/notes/`
 - **Description**: Opens issue notes, project notes, or issue logs in VS Code (`vs`, default), Explorer (`ex`), or PowerShell (`ps`).
@@ -151,7 +157,7 @@ skill structure (`SKILL.md` with YAML frontmatter).
 ### repo
 - **Path**: `commands/repo/`
 - **Description**: Opens a project repository in VS Code (`vs`, default), Explorer (`ex`), PowerShell (`ps`), Git Bash (`gb`), or GitHub (`gh`, `issues`, `pr`).
-- **Steps**: Single-step launcher (resolves `meta.md` shortName or `C:\Code\<folder>`)
+- **Steps**: Single-step launcher (resolves `work\meta.md` shortName or `C:\Code\<folder>`)
 - **Required Tools**: `powershell`, `git` (optional), `code` (optional, VS Code), `wt` (optional, Windows Terminal), `git-bash.exe` (optional, for `gb`)
 - **Installed at**: `C:\Commands\`
 

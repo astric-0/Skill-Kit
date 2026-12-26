@@ -40,25 +40,26 @@ if (-not [string]::IsNullOrWhiteSpace($Arg1)) {
 $IsInteractive = [string]::IsNullOrWhiteSpace($StepsArg)
 $HasError = $false
 
-$NotesProjectsRoot = "C:\Notes\Projects"
+$CodeRoot = "C:\Code"
 $LogsRoot = "C:\Commands\init-issue\logs"
 
 function Get-ProjectCatalog {
     $projects = @()
-    if (-not (Test-Path $NotesProjectsRoot)) { return $projects }
+    if (-not (Test-Path $CodeRoot)) { return $projects }
 
-    foreach ($dir in (Get-ChildItem -Directory $NotesProjectsRoot)) {
-        $metaPath = Join-Path $dir.FullName "meta.md"
+    foreach ($repoDir in (Get-ChildItem -Directory $CodeRoot)) {
+        $workDir = Join-Path $repoDir.FullName "work"
+        $metaPath = Join-Path $workDir "meta.md"
         if (-not (Test-Path $metaPath)) { continue }
 
         $raw = Get-Content $metaPath -Raw
-        $shortName = $dir.Name
+        $shortName = $repoDir.Name
         if ($raw -match '(?m)^shortName:\s*(.+)$') { $shortName = $Matches[1].Trim() }
 
-        $name = $dir.Name
+        $name = $repoDir.Name
         if ($raw -match '(?m)^name:\s*(.+)$') { $name = $Matches[1].Trim() }
 
-        $codePath = $null
+        $codePath = $repoDir.FullName
         if ($raw -match '(?m)\*\*Code\*\*:\s*`([^`]+)`') { $codePath = $Matches[1].Trim().TrimEnd('\') }
 
         $githubUrl = $null
@@ -69,7 +70,7 @@ function Get-ProjectCatalog {
         $projects += [PSCustomObject]@{
             Name      = $name
             ShortName = $shortName.ToUpper()
-            Folder    = $dir.FullName
+            Folder    = $workDir
             CodePath  = $codePath
             GitHubUrl = $githubUrl
         }
@@ -82,7 +83,7 @@ function Resolve-CloseContext {
 
     $projects = Get-ProjectCatalog
     if ($projects.Count -eq 0) {
-        throw "No projects with meta.md found under $NotesProjectsRoot."
+        throw "No projects with work\meta.md found under $CodeRoot."
     }
 
     if ([string]::IsNullOrWhiteSpace($RefInput)) {
@@ -115,7 +116,7 @@ function Resolve-CloseContext {
 
     $project = $projects | Where-Object { $_.ShortName -eq $short } | Select-Object -First 1
     if (-not $project) {
-        throw "Project '$short' not found in $NotesProjectsRoot."
+        throw "Project '$short' not found in $CodeRoot (expected <repo>\work\meta.md)."
     }
 
     if (-not [string]::IsNullOrWhiteSpace($Status)) {

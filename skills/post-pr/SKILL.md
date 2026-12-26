@@ -24,7 +24,7 @@ Creates a GitHub Pull Request from `<issue-dir>/pr-description.md` using `gh`, a
 Read from `<issue-dir>`:
 - `pr-description.md` (drafted PR title and body)
 - `issue.md` (labels, assignees, issue number)
-- Project `meta.md` (local code repo path and `owner/repo`)
+- Project `work\meta.md` (local code repo path and `owner/repo`)
 
 ### 2. Verify Branch & Remote PR Template
 

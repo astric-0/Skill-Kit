@@ -18,7 +18,7 @@ initialization flow including data fetch, session naming, and context summary.
 
 - `gh` CLI authenticated
 - `fetch-issue` skill available
-- Project must have a `meta.md` in `C:\Notes\Projects\<shortName>\`
+- Project must have a `meta.md` in `C:\Code\<repo>\work\` (excluded via `.git/info/exclude`)
 - *(Optional)* Active CLI/agent supports programmatic session renaming (e.g., Antigravity Conversations API via `$env:ANTIGRAVITY_LS_ADDRESS`, or the current tool's rename mechanism)
 
 ## Procedure
@@ -27,20 +27,19 @@ initialization flow including data fetch, session naming, and context summary.
 
 Parse from one of these sources (in priority order):
 1. **User input** — e.g., "let's work on YTD-3" → project short name `YTD`, issue `3`
-2. **Current folder context** — if workspace is inside `C:\Notes\Projects\<shortName>\Issues\NNN-*`, extract from path
+2. **Current folder context** — if workspace is inside `C:\Code\<repo>\work\Issues\<SHORT>-<ID>\` (or `NNN-*`), extract from path
 3. **Ask the user** — if neither is clear
 
 ### 2. Load project metadata
 
-Read `C:\Notes\Projects\<shortName>\meta.md` to get:
+Read `C:\Code\<repo>\work\meta.md` to get:
 - Full project name
 - GitHub repo URL (owner/repo)
 - Local code path
 - Short name (for session naming)
 
-If `meta.md` doesn't exist or the short name doesn't match any project, check all
-projects in `C:\Notes\Projects\` by reading their `meta.md` files to find the matching
-short name.
+If the short name isn't matched yet, scan `C:\Code\*\work\meta.md` files to find the matching
+short name (falling back to `git -C <repo> remote get-url origin` for GitHub repo URL).
 
 ### 3. Trigger fetch-issue
 

@@ -31,7 +31,7 @@
     {
       "name": "init-project",
       "path": "skills/init-project",
-      "description": "Scaffolds a new project across Notes and Code directories with optional git and GitHub repo setup",
+      "description": "Scaffolds a new project under C:\\Code\\ with local git-excluded work\\meta.md and work\\Issues\\ and optional git/GitHub repo setup",
       "addedDate": "2026-11-28",
       "global": true,
       "requiredTools": ["git", "gh"]
@@ -141,6 +141,13 @@
       "description": "Closes or pauses work on a project issue (Monthly log, local issue.md, Git branch, GitHub PR/issue)",
       "addedDate": "2026-11-29",
       "requiredTools": ["powershell", "git", "gh"]
+    },
+    {
+      "name": "work",
+      "path": "commands/work",
+      "description": "Opens a repo's local git-excluded work\\ folder, issue folder, or issue logs in VS Code (vs), Explorer (ex), or PowerShell (ps)",
+      "addedDate": "2026-12-26",
+      "requiredTools": ["powershell"]
     },
     {
       "name": "notes",
