@@ -92,7 +92,11 @@ Append a new row to the `## Sessions` table in `issue.md`:
 
 The summary will be updated when the session ends or at natural checkpoints.
 
-### 7. Present the session summary
+### 7. Orient with KB (`compass`, if present)
+
+If `C:\Notes\kb\global\` or `C:\Notes\kb\<SHORT>\` exists, run `compass` Mode 1 (`orient`): briefly scan `INDEX.md`, `gates.md`, and `traps.md` for matches relevant to the issue, and include any matching playbooks, gates, or traps (≤ 5 lines) in the session summary below.
+
+### 8. Present the session summary
 
 Display to the user:
 
